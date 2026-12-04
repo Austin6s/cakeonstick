@@ -4,6 +4,8 @@ What changed on cakeonstick.com, newest first. Versions follow `MAJOR.MINOR.PATC
 
 ## Unreleased
 
+## 1.2.0 - 2026-12-04
+
 ### Added
 
 - The version number is part of every deploy: production goes live when a version tag is
