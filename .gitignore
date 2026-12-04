@@ -5,3 +5,5 @@ test-results/
 playwright-report/
 *:Zone.Identifier
 .DS_Store
+# The owner's drop folder for new photos. The raw files carry hidden account data.
+/media/

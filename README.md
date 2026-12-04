@@ -24,6 +24,11 @@ The dev copy tells search engines not to index it.
 
 There is no admin screen. Content lives in these files and changes go through a commit.
 
+New photos are dropped in `media/`, which git ignores. A file exported from Canva or
+saved from a phone carries hidden data (Canva account IDs, sometimes a location), and this
+repository is public: re-save each photo without its metadata before it goes into
+`src/assets/photos/`. The pixels do not change.
+
 ## Working on it
 
 Needs Node 22.23 or newer (CI uses 24).
