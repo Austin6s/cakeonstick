@@ -33,8 +33,13 @@ summary:focus-visible {
 .on-dark button:focus-visible {
   outline-color: var(--white);
 }
+/* A <picture> is laid out as its <img>. Its <source> tags are hidden, or each would
+   take a cell of its own when the picture sits in a grid. */
 picture {
   display: contents;
+}
+picture > source {
+  display: none;
 }
 [hidden] {
   display: none !important;
@@ -111,14 +116,6 @@ picture {
 }
 .btn-secondary:hover {
   background: var(--charcoal-50);
-}
-.btn-secondary.btn-on-dark,
-.btn-secondary.btn-on-dark:hover {
-  color: var(--white);
-  border-color: var(--white);
-}
-.btn-secondary.btn-on-dark:hover {
-  background: rgba(255, 255, 255, 0.12);
 }
 
 /* LINE's green call to action (hero, follow section, contact form). */
@@ -404,39 +401,27 @@ picture {
 }
 
 /* ---------- Hero ---------- */
+/* White, like the photo's own background, so the cakesicles sit on the page with no edge.
+   Text on the left and the photo on the right; on a phone the photo comes first. */
 .hero {
-  position: relative;
-  min-height: clamp(520px, 85vh, 660px);
-  display: flex;
-  align-items: center;
-  overflow: hidden;
-  background: var(--charcoal-700);
-}
-.hero-photo {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: 0.55;
-}
-.hero-scrim {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    90deg,
-    rgba(46, 46, 48, 0.92) 0%,
-    rgba(46, 46, 48, 0.55) 55%,
-    rgba(46, 46, 48, 0.15) 100%
-  );
+  background: var(--white);
+  border-bottom: 1px solid var(--border-subtle);
 }
 .hero-inner {
-  position: relative;
   max-width: var(--container-max);
+  min-height: clamp(520px, 85vh, 660px);
   margin: 0 auto;
-  padding: 72px var(--container-pad);
-  width: 100%;
+  padding: 56px var(--container-pad);
   box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: 40px;
+}
+.hero-photo {
+  width: 100%;
+  height: auto;
+  display: block;
 }
 .hero-copy {
   max-width: 560px;
@@ -447,12 +432,31 @@ picture {
   display: block;
   margin: 0 0 28px 0;
 }
+/* Phones: the photo first, then the text; smaller so the order button stays near the top. */
+@media (max-width: 767.98px) {
+  .hero-inner {
+    min-height: 0;
+    padding: 16px var(--container-pad) 44px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .hero-photo {
+    order: -1;
+    width: 88%;
+    max-width: 440px;
+    margin: 0 auto;
+  }
+  .hero-logo {
+    width: 128px;
+    margin-bottom: 18px;
+  }
+}
 .hero h1 {
   font-family: var(--font-display);
   font-weight: var(--weight-semibold);
   font-size: var(--size-display-xl);
   line-height: var(--leading-display);
-  color: var(--white);
+  color: var(--text-primary);
   margin: 0 0 20px 0;
   max-width: 482px;
   white-space: pre-line;
@@ -460,7 +464,7 @@ picture {
 }
 .hero-body {
   font-size: var(--size-body-lg);
-  color: var(--charcoal-100);
+  color: var(--text-secondary);
   line-height: var(--leading-body);
   margin: 0 0 32px 0;
   max-width: 460px;
@@ -473,7 +477,7 @@ picture {
 .hero-note {
   margin: 20px 0 0 0;
   font-size: 14px;
-  color: var(--charcoal-200);
+  color: var(--text-secondary);
 }
 
 /* ---------- Trust strip ---------- */

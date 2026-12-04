@@ -89,7 +89,7 @@ for (const file of walk('')) {
 }
 
 if (!existsSync(join(dist, 'sitemap.xml'))) fail('sitemap.xml: missing');
-for (const file of ['favicon.png', 'apple-touch-icon.png', 'og.jpg', '404.html']) {
+for (const file of ['favicon-16.png', 'favicon-32.png', 'favicon-96.png', 'apple-touch-icon.png', 'og.jpg', '404.html']) {
   if (!existsSync(join(dist, file))) fail(`${file}: missing`);
 }
 

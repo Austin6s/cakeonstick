@@ -14,9 +14,7 @@ export async function responsiveSources(src: ImageMetadata, widths: number[], qu
 
 /** The hero photo's sizes, shared by the page and by the preload link in the head. */
 export const HERO = {
-  widths: [640, 960, 1280, 1536],
-  // The photo covers a box at least 520px tall, so it is never shown narrower than ~900px.
-  sizes: 'max(100vw, 900px)',
-  // It sits at 55% opacity under a dark gradient, so it can be compressed harder.
-  quality: 55,
+  widths: [480, 640, 960],
+  // Beside the text from 768px (a little over half the container), most of the width below.
+  sizes: '(min-width: 1280px) 590px, (min-width: 768px) 48vw, 80vw',
 };

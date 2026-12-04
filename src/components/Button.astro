@@ -6,14 +6,13 @@
 interface Props {
   variant?: 'primary' | 'secondary';
   size?: 'sm' | 'md' | 'lg';
-  onDark?: boolean;
   href?: string;
   newTab?: boolean;
   type?: 'button' | 'submit';
   [attr: `data-${string}`]: string | undefined;
 }
-const { variant = 'primary', size = 'md', onDark = false, href, newTab = false, type = 'button', ...rest } = Astro.props;
-const cls = ['btn', `btn-${variant}`, size !== 'md' && `btn-${size}`, onDark && 'btn-on-dark'];
+const { variant = 'primary', size = 'md', href, newTab = false, type = 'button', ...rest } = Astro.props;
+const cls = ['btn', `btn-${variant}`, size !== 'md' && `btn-${size}`];
 ---
 
 {

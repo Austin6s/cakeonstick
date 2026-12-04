@@ -164,7 +164,7 @@ export const en: SiteContent = {
       flavors: [
         { name: 'Vanilla', desc: 'Vanilla cake, vanilla white chocolate coating' },
         { name: 'Double Chocolate', desc: 'Chocolate cake, semi-sweet chocolate coating' },
-        { name: 'Red Velvet', desc: 'Red velvet cake, white chocolate cream cheese flavored coating' },
+        { name: 'Red Velvet', desc: 'Red velvet cake, white chocolate coating' },
       ],
     },
     {

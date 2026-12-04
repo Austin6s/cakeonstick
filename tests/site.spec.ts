@@ -104,7 +104,7 @@ for (const p of pages) {
         const fetched = performance
           .getEntriesByType('resource')
           .map((e) => e.name)
-          .filter((name) => name.includes('drizzle-trio'));
+          .filter((name) => name.includes('hero-classic-trio'));
         return { shown, fetched: [...new Set(fetched)] };
       });
       expect(hero.fetched).toEqual([hero.shown]);
@@ -421,10 +421,13 @@ for (const p of pages) {
       expect(gap.tile).toBeGreaterThan(200);
       expect(gap.width).toBeLessThanOrEqual(2);
       expect(gap.height).toBeLessThanOrEqual(2);
-      // A package with no photo says so; today that is Baby Shower and Wedding.
-      const empty = page.locator('#packages .card-empty');
-      await expect(empty).toHaveCount(2);
-      for (const panel of await empty.all()) await expect(panel.locator('p')).toHaveText(/\S/);
+      // Every package shows a photo, or says its photo is coming (the custom designs
+      // that have not been made yet).
+      for (const card of await page.locator('#packages .card').all()) {
+        const empty = card.locator('.card-empty');
+        if (await empty.count()) await expect(empty.locator('p')).toHaveText(/\S/);
+        else await expect(card.locator('img.photo').first()).toBeAttached();
+      }
       // The "photos may differ a little" note sits under both photo grids.
       await expect(page.locator('#shop .photo-note')).toHaveText(/\S/);
       await expect(page.locator('#packages .photo-note')).toHaveText(/\S/);

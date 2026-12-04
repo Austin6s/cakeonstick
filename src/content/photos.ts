@@ -31,7 +31,7 @@ export const photos: Record<string, ImageMetadata[]> = {
   'set-friend': [setFriend],
   'gift-box': [giftBoxOpen, giftBoxClosed],
   'pkg-toy-story': [pkgToyStory],
-  'pkg-birthday': [setBirthday],
+  'pkg-birthday': [],
   'pkg-baby-shower': [],
   'pkg-wedding': [],
   'pkg-gender-reveal': [pkgGenderReveal, pkgGenderRevealPair, pkgGenderRevealInside],

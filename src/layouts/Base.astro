@@ -10,7 +10,7 @@ import '@fontsource/poppins/latin-700.css';
 import '../styles/tokens.css';
 import '../styles/site.css';
 import { getImage } from 'astro:assets';
-import hero from '../assets/photos/drizzle-trio-coral-bg.png';
+import hero from '../assets/photos/hero-classic-trio.png';
 import { content, settings } from '../content';
 import { photos } from '../content/photos';
 import type { Lang } from '../content/types';
@@ -26,7 +26,7 @@ const { htmlLang, strings: t } = site;
 const canonical = absoluteUrl(homePath(lang));
 const home = absoluteUrl(homePath('zh'));
 const ogImage = absoluteUrl(assetPath('og.jpg'));
-const heroSources = await responsiveSources(hero, HERO.widths, HERO.quality);
+const heroSources = await responsiveSources(hero, HERO.widths);
 
 // What search engines read about the business: who it is, what it sells and for how
 // much, and the FAQ. Built from the same content files as the page, so it can't drift.
@@ -111,7 +111,7 @@ const structuredData = {
     <link rel="alternate" hreflang="zh-TW" href={absoluteUrl(homePath('zh'))} />
     <link rel="alternate" hreflang="en" href={absoluteUrl(homePath('en'))} />
     <link rel="alternate" hreflang="x-default" href={absoluteUrl(homePath('zh'))} />
-    <link rel="icon" type="image/png" sizes="48x48" href={assetPath('favicon.png')} />
+    {[16, 32, 96].map((size) => <link rel="icon" type="image/png" sizes={`${size}x${size}`} href={assetPath(`favicon-${size}.png`)} />)}
     <link rel="apple-touch-icon" href={assetPath('apple-touch-icon.png')} />
     <link rel="sitemap" href={assetPath('sitemap.xml')} />
     <meta name="theme-color" content="#ffffff" />

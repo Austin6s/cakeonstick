@@ -6,11 +6,8 @@
  */
 import { Image } from 'astro:assets';
 import logoCoral from '../assets/logo/logo-coral.png';
-import logoWhite from '../assets/logo/logo-white.png';
-import babyBoy from '../assets/photos/baby-boy-newborn.png';
-import babyGirl from '../assets/photos/baby-girl-newborn.png';
-import hero from '../assets/photos/drizzle-trio-coral-bg.png';
-import loveSet from '../assets/photos/love-set.png';
+import logoBlack from '../assets/logo/logo-black.png';
+import hero from '../assets/photos/hero-classic-trio.png';
 import { content, settings } from '../content';
 import { photos } from '../content/photos';
 import type { Lang } from '../content/types';
@@ -52,12 +49,11 @@ const packageRows = [
   { label: t.pkgSize30, value: price(settings.packagePrices.p30) },
 ];
 const nameOf = (id: string) => site.products.find((p) => p.id === id)?.name ?? 'Cake on Stick';
-const followTiles = [
-  { src: hero, alt: t.ogImageAlt },
-  { src: loveSet, alt: nameOf('set-love') },
-  { src: babyGirl, alt: nameOf('set-baby-girl') },
-  { src: babyBoy, alt: nameOf('set-baby-boy') },
-];
+// The four photos in the follow section: the first photo of four of the sets.
+const followTiles = ['set-classic', 'set-love', 'set-baby-girl', 'set-baby-boy'].flatMap((id) => {
+  const set = products.find((p) => p.id === id);
+  return set?.photos[0] ? [{ src: set.photos[0], alt: set.name }] : [];
+});
 ---
 
 <Base lang={lang}>
@@ -67,21 +63,20 @@ const followTiles = [
 
   <main id="main">
     <!-- HERO -->
-    <section class="hero on-dark">
-      <Photo src={hero} alt="" widths={HERO.widths} sizes={HERO.sizes} quality={HERO.quality} class="hero-photo" eager />
-      <div class="hero-scrim"></div>
+    <section class="hero">
       <div class="hero-inner">
         <div class="hero-copy">
-          <Image src={logoWhite} alt="Cake on Stick" width={210} densities={[1, 2, 3]} class="hero-logo" loading="eager" />
+          <Image src={logoBlack} alt="Cake on Stick" width={210} densities={[1, 2, 3]} class="hero-logo" loading="eager" />
           <h1>{t.heroTitle}</h1>
           <p class="hero-body">{t.heroBody}</p>
           <div class="hero-ctas">
             <Button variant="primary" size="lg" href="#contact">{t.heroCtaPrimary}</Button>
-            <Button variant="secondary" size="lg" onDark href={links.igUrl} newTab>{t.heroCtaSecondary}</Button>
+            <Button variant="secondary" size="lg" href={links.igUrl} newTab>{t.heroCtaSecondary}</Button>
             <a class="btn-line" href={links.lineAddUrl} target="_blank" rel="noopener" data-line-add>{t.followLineCta}</a>
           </div>
           <p class="hero-note">{t.heroNote}</p>
         </div>
+        <Photo src={hero} alt={nameOf('set-classic')} widths={HERO.widths} sizes={HERO.sizes} class="hero-photo" eager />
       </div>
     </section>
 
