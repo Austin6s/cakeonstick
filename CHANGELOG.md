@@ -4,6 +4,23 @@ What changed on cakeonstick.com, newest first. Versions follow `MAJOR.MINOR.PATC
 
 ## Unreleased
 
+## 1.2.1 - 2026-12-04
+
+Housekeeping: nothing a visitor can see has changed.
+
+### Removed
+
+- 45 design values (shades, spacing, type sizes) that no part of the site used. The
+  stylesheet each visitor downloads is about 1 KB smaller.
+- An unused setting for photo compression.
+
+### Fixed
+
+- `package.json` now lists the image library (`sharp`) that `scripts/make-images.mjs`
+  uses. It worked before only because Astro installs the same library for itself.
+- Notes in the code and in `AGENTS.md` that had fallen behind: the site has its own
+  domain, and the top of the page no longer matches the original prototype.
+
 ## 1.2.0 - 2026-12-04
 
 ### Added
