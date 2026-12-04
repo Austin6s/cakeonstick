@@ -1,4 +1,5 @@
 import { BUILD_SHA, DEPLOY_ENV } from 'astro:env/server';
+import { version } from '../../package.json';
 import type { Lang } from '../content/types';
 import { settings } from '../content/settings';
 
@@ -6,7 +7,8 @@ const base = import.meta.env.BASE_URL; // always ends with "/"
 
 /** Only the production deploy may be indexed; every other build says noindex. */
 export const isProduction = DEPLOY_ENV === 'production';
-export const buildInfo = `${DEPLOY_ENV} ${BUILD_SHA}`;
+/** Which build a page is, in its "build" meta tag: environment, version (from package.json), commit. */
+export const buildInfo = `${DEPLOY_ENV} v${version} ${BUILD_SHA}`;
 
 export const homePath = (lang: Lang) => (lang === 'zh' ? base : `${base}en/`);
 export const assetPath = (file: string) => `${base}${file}`;

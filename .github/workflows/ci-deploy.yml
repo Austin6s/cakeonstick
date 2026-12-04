@@ -1,11 +1,15 @@
 name: CI and deploy
 
-# dev  -> the dev environment   https://cakeonstick.com/dev/
-# main -> production            https://cakeonstick.com/
+# the dev branch          -> the dev environment   https://cakeonstick.com/dev/
+# a version tag (v1.2.0)  -> production            https://cakeonstick.com/
+# the main branch         -> built and tested as production, not published
 #
-# Every push and pull request is built and tested. A push to dev or main is then
-# published to its own part of the gh-pages branch (see scripts/publish.sh) and the
-# live page is checked to be the new version.
+# Every push and pull request is built and tested. A push to dev, or of a version tag,
+# is then published to its own part of the gh-pages branch (see scripts/publish.sh) and
+# the live page is checked to be the new version. scripts/ci-target.sh decides which of
+# these a run is, and refuses a version tag that is not a real release.
+#
+# To put an earlier release back (v1.2.0 or later): run this workflow by hand on its tag.
 #
 # The address is set here (SITE and BASE below). The repository variables SITE_URL and
 # BASE_PATH override it if they exist; normally they don't.
@@ -13,6 +17,7 @@ name: CI and deploy
 on:
   push:
     branches: [main, dev]
+    tags: ['v*']
   pull_request:
   workflow_dispatch:
 
@@ -32,43 +37,35 @@ jobs:
       cancel-in-progress: true
     outputs:
       target: ${{ steps.env.outputs.target }}
+      deploy: ${{ steps.env.outputs.deploy }}
       url: ${{ steps.env.outputs.url }}
       domain: ${{ steps.env.outputs.domain }}
+      sha: ${{ steps.env.outputs.sha }}
     steps:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-
-      - name: Choose the environment
-        id: env
-        env:
-          SITE: ${{ vars.SITE_URL || 'https://cakeonstick.com' }}
-          BASE: ${{ vars.BASE_PATH || '/' }}
-        run: |
-          if [ "$GITHUB_REF" = "refs/heads/main" ]; then target=production; base="$BASE"; else target=dev; base="${BASE}dev/"; fi
-          {
-            echo "DEPLOY_ENV=$target"
-            echo "BASE_PATH=$base"
-            echo "SITE_URL=$SITE"
-            echo "BUILD_SHA=$GITHUB_SHA"
-          } >> "$GITHUB_ENV"
-          host="${SITE#*://}"; host="${host%%/*}"
-          case "$host" in *.github.io) domain="" ;; *) domain="$host" ;; esac
-          {
-            echo "target=$target"
-            echo "url=${SITE%/}$base"
-            echo "domain=$domain"
-          } >> "$GITHUB_OUTPUT"
+          fetch-depth: 0 # the whole history: a release tag is checked to be on main
 
       - uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: npm
 
+      - name: Choose the environment (and check a release tag is a real release)
+        id: env
+        env:
+          SITE: ${{ vars.SITE_URL || 'https://cakeonstick.com' }}
+          BASE: ${{ vars.BASE_PATH || '/' }}
+        run: scripts/ci-target.sh
+
       - run: npm ci
 
       - name: Type check
         run: npm run typecheck
+
+      - name: Check the two languages match
+        run: npm run check:content
 
       - name: Build
         run: npm run build
@@ -92,7 +89,7 @@ jobs:
   deploy:
     name: Deploy
     needs: check
-    if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dev')
+    if: github.event_name != 'pull_request' && needs.check.outputs.deploy == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -118,18 +115,20 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
           CUSTOM_DOMAIN: ${{ needs.check.outputs.domain }}
+          BUILD_SHA: ${{ needs.check.outputs.sha }}
         run: scripts/publish.sh "${{ needs.check.outputs.target }}"
 
       - name: Wait until the live site serves this version
         env:
           URL: ${{ needs.check.outputs.url }}
+          SHA: ${{ needs.check.outputs.sha }}
         run: |
           for attempt in $(seq 1 40); do
-            if curl -fsS "$URL?v=$GITHUB_SHA" | grep -q "$GITHUB_SHA"; then
-              echo "Live: $URL is serving $GITHUB_SHA"
+            if curl -fsS "$URL?v=$SHA" | grep -q "$SHA"; then
+              echo "Live: $URL is serving $SHA"
               exit 0
             fi
             sleep 15
           done
-          echo "::error::$URL was not serving $GITHUB_SHA after 10 minutes"
+          echo "::error::$URL was not serving $SHA after 10 minutes"
           exit 1

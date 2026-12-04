@@ -4,10 +4,10 @@ The website for Cake on Stick, a handmade cakesicle business in Taiwan. One page
 Traditional Chinese (default) and English. There is no cart or checkout: an order starts
 as a pre-written message the visitor sends on LINE or Instagram, or from the contact form.
 
-| | Address | Branch |
+| | Address | Goes live when |
 |---|---|---|
-| Production | https://cakeonstick.com/ (English: `/en/`) | `main` |
-| Dev | https://cakeonstick.com/dev/ | `dev` |
+| Production | https://cakeonstick.com/ (English: `/en/`) | a version tag (`v1.2.0`) is pushed |
+| Dev | https://cakeonstick.com/dev/ | the `dev` branch is pushed |
 
 The dev copy tells search engines not to index it.
 
@@ -20,7 +20,7 @@ The dev copy tells search engines not to index it.
 | Photos for a set, a package or the gift box tile | put the file in `src/assets/photos/`, then list it in `src/content/photos.ts` (one photo = plain image, several = carousel, none = "photo coming soon") |
 | Colours, type, spacing | `src/styles/tokens.css` |
 | Layout and styles | `src/components/` and `src/styles/site.css` |
-| Favicon and link-preview image | `node scripts/make-icons.mjs` (after changing the logo or hero photo) |
+| Browser-tab icon, home-screen icon, link-preview image, hero photo | `node scripts/make-images.mjs` (after changing the logo mark or the classic set photo) |
 
 There is no admin screen. Content lives in these files and changes go through a commit.
 
@@ -36,7 +36,7 @@ Needs Node 22.23 or newer (CI uses 24).
 ```
 npm install
 npm run dev        # local site with live reload, at http://localhost:4321/
-npm run check      # everything CI runs: type check, build, site check, browser tests
+npm run check      # everything CI runs: type check, language check, build, site check, browser tests
 ```
 
 `npm run check` needs the test browsers once: `npx playwright install chromium firefox`.
@@ -48,7 +48,28 @@ libraries most machines lack, so it runs in CI, or locally in a container with
 
 1. Push to `dev`. GitHub Actions builds the site, runs the checks, publishes it to the dev
    address, and waits until the live page reports the new commit.
-2. When dev looks right, merge `dev` into `main` and push. The same steps publish production.
+2. When dev looks right, cut a release: raise the version in `package.json` (the one place
+   the number lives), move the "Unreleased" notes in `CHANGELOG.md` under the new version,
+   commit `Release vX.Y.Z`, and merge `dev` into `main`.
+3. Push `main`. It is built and tested as production, but nothing is published.
+4. Push the tag `vX.Y.Z`. That is the deploy: the same checks run again, then production is
+   published and the run waits until the live page reports the new commit.
+
+| Pushed | Built as | Published |
+|---|---|---|
+| `dev` | dev | yes, to `/dev/` |
+| `main` | production | no |
+| a tag `vX.Y.Z` | production | yes, to the live site |
+| a pull request | dev | no |
+
+`scripts/ci-target.sh` makes that choice, and refuses a tag that is not a real release: the
+tag must be named after the version in `package.json`, sit on a commit that is on `main`,
+and have its entry in `CHANGELOG.md`. Every page says which build it is, in its source:
+`<meta name="build" content="production v1.2.0 <commit>">`.
+
+To put an earlier release back (v1.2.0 or later), run the workflow by hand on its tag:
+`gh workflow run ci-deploy.yml --ref v1.2.0`. A bad release is otherwise fixed by the next
+patch release; a pushed tag is never moved or deleted.
 
 Both environments are served by GitHub Pages from the `gh-pages` branch: production is the
 root of that branch and dev is its `dev/` folder. `scripts/publish.sh` replaces only the
@@ -57,6 +78,10 @@ part that belongs to the environment being deployed. Never edit `gh-pages` by ha
 The checks that must pass before anything is published:
 
 - `astro check`: types.
+- `scripts/check-content.mjs`: the two languages say the same things, as far as that can
+  be compared exactly: the same sets, packages, steps and FAQs, the same numbers in every
+  pair of texts, and the same cake and coating for every piece. A new cake or coating is
+  added to the list in that script, in both languages.
 - `scripts/check-site.mjs`: both pages exist with the right language, SEO and sharing
   tags; the dev build is noindex and production is not; **nothing loads from another
   host** and every URL in the output is on a short known list. This is the repo's
@@ -118,9 +143,9 @@ source images). It is kept for reference and is not part of the build.
 
 ## Open questions for the owner
 
-1. **Photos.** Baby Shower and Wedding packages have no photo (they say "photo coming
-   soon"). The Birthday package shows the Birthday set's photo. "Our Story" shows the
-   logo; a kitchen or process photo would do more.
+1. **Photos.** The Birthday, Baby Shower and Wedding packages have no photo (they say
+   "photo coming soon"): they are custom designs that have not been made yet. "Our Story"
+   shows the logo; a kitchen or process photo would do more.
 2. **Button contrast.** White text on brand coral (3.1:1) and on LINE green (2.3:1) is
    below the 4.5:1 accessibility guideline. The brand colours were kept as designed. It is
    the one thing holding the accessibility score at 97.

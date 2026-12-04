@@ -6,7 +6,8 @@
 #
 # Each environment only ever replaces its own files, so a dev deploy can't touch
 # production and a production deploy leaves dev alone. Run by the deploy workflow;
-# needs GITHUB_TOKEN (with contents: write) and GITHUB_REPOSITORY.
+# needs GITHUB_TOKEN (with contents: write) and GITHUB_REPOSITORY. BUILD_SHA (the commit
+# that was built) goes into the commit message.
 #
 # CUSTOM_DOMAIN (optional, for example cakeonstick.com) is written to the CNAME file
 # at the root of the branch, which is how GitHub Pages knows the site's own domain.
@@ -57,6 +58,6 @@ if git diff --cached --quiet; then
 fi
 git -c user.name="github-actions[bot]" \
     -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
-    commit --quiet -m "Deploy $target from ${GITHUB_SHA:-local}"
+    commit --quiet -m "Deploy $target from ${BUILD_SHA:-local}"
 git push --quiet origin gh-pages
 echo "Published $target to gh-pages"

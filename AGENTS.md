@@ -4,11 +4,15 @@ The website for the Cake on Stick cakesicle business: a static, bilingual (zh-Ha
 `/`, English at `/en/`) one-page site built with Astro and hosted on GitHub Pages.
 `README.md` says where content lives, how to run the checks and how deploys work.
 
-- `dev` deploys to the dev environment, `main` to production. Work on `dev`; promote by
-  merging `dev` into `main`. Never edit the `gh-pages` branch by hand.
+- Work on `dev`: a push there deploys the dev environment. Production deploys only when a
+  version tag (`v1.2.0`) is pushed, and the workflow refuses a tag that is not a release:
+  named after the version in `package.json`, on a commit that is on `main`, with its entry
+  in `CHANGELOG.md`. A push to `main` is built and tested, not published. Pushing the tag
+  is the production deploy: it is the owner's, unless he says otherwise in the task. Never
+  edit the `gh-pages` branch by hand.
 - Run `npm run check` before pushing. After pushing, confirm the Actions run is green.
 - Copy lives in `src/content/zh.ts` and `en.ts`. Do not rewrite the owner's copy; keep both
-  languages in step.
+  languages in step (`npm run check:content` compares them).
 - Keep the visual design as it is in `cake-on-stick-handoff/design/`. Design values are
   tokens in `src/styles/tokens.css`.
 - The repository is public. Never commit secrets or private data.
