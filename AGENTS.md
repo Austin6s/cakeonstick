@@ -13,8 +13,9 @@ The website for the Cake on Stick cakesicle business: a static, bilingual (zh-Ha
 - Run `npm run check` before pushing. After pushing, confirm the Actions run is green.
 - Copy lives in `src/content/zh.ts` and `en.ts`. Do not rewrite the owner's copy; keep both
   languages in step (`npm run check:content` compares them).
-- Keep the visual design as it is in `cake-on-stick-handoff/design/`. Design values are
-  tokens in `src/styles/tokens.css`.
+- The look started from `cake-on-stick-handoff/design/`. Do not restyle; where the live
+  site differs from the prototype (the light hero, since v1.2.0), the site is right. Design
+  values are tokens in `src/styles/tokens.css`.
 - The repository is public. Never commit secrets or private data.
 
 ## No Chinese technology
