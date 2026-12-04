@@ -537,6 +537,14 @@ picture {
 .packages .card-grid {
   margin-top: 40px;
 }
+/* Under a photo grid: the real thing can differ a little from its photo. */
+.photo-note {
+  margin: 20px 0 0 0;
+  text-align: center;
+  font-size: var(--size-body-sm);
+  color: var(--text-secondary);
+  line-height: var(--leading-body);
+}
 .section-note {
   margin: 32px 0 0 0;
   text-align: center;
@@ -582,13 +590,26 @@ picture {
 .card-media [data-order-media] {
   cursor: pointer;
 }
-/* No photo yet: the tinted panel with a faint logo mark. */
+/* No photo yet: the tinted panel with a faint logo mark and "photo coming soon". */
 .card-empty {
   width: 100%;
   height: 100%;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 14px;
+  padding: 16px;
+  text-align: center;
+}
+.card-empty p {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--size-eyebrow);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--text-secondary);
 }
 .card-empty img {
   width: 96px;
@@ -606,6 +627,21 @@ picture {
   padding: 4px 12px;
   border-radius: var(--radius-pill);
   pointer-events: none;
+}
+
+/* A picture tile (the gift box): no body, so the photo fills the card. It is square on
+   its own and grows to the height of the cards beside it. Nothing to click, so no lift. */
+.card.is-picture:hover {
+  transform: none;
+  box-shadow: none;
+}
+.card.is-picture .card-media {
+  flex: 1 0 auto;
+  aspect-ratio: 1 / 1;
+}
+.card.is-picture .carousel-track {
+  position: absolute;
+  inset: 0;
 }
 
 .carousel-track {

@@ -88,6 +88,14 @@ export interface Strings {
   shopNoteA: string;
   shopNoteB: string;
   shopNoteC: string;
+  /** Shown under the photo grids: the real thing can differ a little from its photo. */
+  photoNote: string;
+  /** Shown in a card's picture area while it has no photo. */
+  photoComingSoon: string;
+  /** The gift box tile at the end of the shop grid: its caption and its photos' alt text. */
+  boxName: string;
+  boxPhotoOpen: string;
+  boxPhotoClosed: string;
   storyEyebrow: string;
   storyTitle: string;
   storyP1: string;

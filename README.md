@@ -17,7 +17,7 @@ The dev copy tells search engines not to index it.
 |---|---|
 | Any words, product names, prices, FAQs | `src/content/zh.ts` and `src/content/en.ts` (same shape, one per language) |
 | Instagram handle, LINE ID, email, package prices, show/hide all prices | `src/content/settings.ts` |
-| Photos for a set or package | put the file in `src/assets/photos/`, then list it in `src/content/photos.ts` (one photo = plain image, several = carousel, none = empty state) |
+| Photos for a set, a package or the gift box tile | put the file in `src/assets/photos/`, then list it in `src/content/photos.ts` (one photo = plain image, several = carousel, none = "photo coming soon") |
 | Colours, type, spacing | `src/styles/tokens.css` |
 | Layout and styles | `src/components/` and `src/styles/site.css` |
 | Favicon and link-preview image | `node scripts/make-icons.mjs` (after changing the logo or hero photo) |
@@ -56,13 +56,13 @@ The checks that must pass before anything is published:
   tags; the dev build is noindex and production is not; **nothing loads from another
   host** and every URL in the output is on a short known list. This is the repo's
   "no Chinese servers" guard (see `AGENTS.md`).
-- `tests/site.spec.ts` (Playwright, in the Chrome, Firefox and Safari engines): no sideways
-  scrolling at 360, 768, 1280 and 1440 px; the header breakpoint; the quick-order dialog
-  (focus, Esc, backdrop); every way to order and to send the form (LINE on a phone, LINE on
-  a computer, Instagram, email, a blocked pop-up, the Copy button); carousels; the
-  language rule and memory; the `#nutrition` link; and that the page renders with
-  JavaScript off. The tests never contact LINE, Instagram or a mail server: they check
-  the links and what gets copied.
+- `tests/site.spec.ts` (Playwright, in the Chrome, Firefox and Safari engines): no
+  sideways scrolling at 360, 768, 1280 and 1440 px; the header breakpoint; the quick-order
+  dialog (focus, Esc, backdrop); every way to order and to send the form (LINE on a phone,
+  LINE on a computer, Instagram, email, a blocked pop-up, the Copy button); carousels; the
+  gift box tile, "photo coming soon" and the photo note; the language rule and memory; the
+  `#nutrition` link; and that the page renders with JavaScript off. The tests never
+  contact LINE, Instagram or a mail server: they check the links and what gets copied.
 
 ### The domain
 
@@ -113,9 +113,9 @@ source images). It is kept for reference and is not part of the build.
 
 ## Open questions for the owner
 
-1. **Photos.** Baby Shower and Wedding packages have no photo (they show a placeholder).
-   The photos for six sets and packages are 480x600 previews; the full-size originals
-   would look sharper. "Our Story" shows the logo; a kitchen or process photo would do more.
+1. **Photos.** Baby Shower and Wedding packages have no photo (they say "photo coming
+   soon"). The Birthday package shows the Birthday set's photo. "Our Story" shows the
+   logo; a kitchen or process photo would do more.
 2. **Button contrast.** White text on brand coral (3.1:1) and on LINE green (2.3:1) is
    below the 4.5:1 accessibility guideline. The brand colours were kept as designed. It is
    the one thing holding the accessibility score at 97.

@@ -30,13 +30,19 @@ export const en: SiteContent = {
     badge3: 'Custom Themes Welcome',
     badge4: 'Small-Batch Quality',
     scheduleLead: 'Orders open Thursday–Saturday.',
-    scheduleBody: 'Made fresh and shipped the following Wednesday. For rush orders, message us directly.',
+    scheduleBody: 'Made fresh and shipped the following week. For rush orders, message us directly.',
     orderFlavorsLabel: "What's in the set",
     shopEyebrow: 'Shop the Collection',
     shopTitle: 'Gift sets & everyday treats',
     shopNoteA: 'Tap any set for quick order — we pre-write the message, you just hit send. Or DM',
     shopNoteB: 'or reach us on',
     shopNoteC: '.',
+    photoNote:
+      'Colors and details may look a little different from the photos, due to lighting, screen settings, and the handmade process.',
+    photoComingSoon: 'Photo coming soon',
+    boxName: 'Box of 3',
+    boxPhotoOpen: 'An open gift box holding three cakesicles',
+    boxPhotoClosed: 'The closed Cake on Stick gift box',
     storyEyebrow: 'Our Story',
     storyTitle: 'Made by hand, made with heart',
     storyP1:
@@ -156,9 +162,9 @@ export const en: SiteContent = {
       price: 'NT$400 / set',
       badge: '',
       flavors: [
-        { name: 'Classic Chocolate', desc: 'dark chocolate shell, chocolate drizzle' },
-        { name: 'Vanilla', desc: 'white chocolate shell, classic drizzle' },
-        { name: 'Red Velvet', desc: 'white chocolate shell, classic drizzle' },
+        { name: 'Vanilla', desc: 'Vanilla cake, vanilla white chocolate coating' },
+        { name: 'Double Chocolate', desc: 'Chocolate cake, semi-sweet chocolate coating' },
+        { name: 'Red Velvet', desc: 'Red velvet cake, white chocolate cream cheese flavored coating' },
       ],
     },
     {
@@ -166,9 +172,9 @@ export const en: SiteContent = {
       name: 'Single Flavor Set',
       price: 'NT$400 / set',
       badge: '',
-      photoLabels: ['Classic Chocolate photo', 'Vanilla photo', 'Red Velvet photo'],
+      photoLabels: ['Double Chocolate photo', 'Vanilla photo', 'Red Velvet photo'],
       flavors: [
-        { name: 'One flavor', desc: 'three of the same — choose Classic Chocolate, Vanilla, or Red Velvet' },
+        { name: 'One flavor', desc: 'three of the same — choose Double Chocolate, Vanilla, or Red Velvet' },
       ],
     },
     {
@@ -177,9 +183,9 @@ export const en: SiteContent = {
       price: 'NT$450 / set',
       badge: '',
       flavors: [
-        { name: 'Classic Chocolate', desc: 'colorful drizzle & sprinkles' },
-        { name: 'Vanilla', desc: 'rainbow sprinkles, party colors' },
-        { name: 'Red Velvet', desc: 'hand-piped birthday details' },
+        { name: 'Number', desc: 'Chocolate cake, white chocolate coating' },
+        { name: 'Gift', desc: 'Red velvet cake, white chocolate coating' },
+        { name: 'Balloon Bear', desc: 'Vanilla cake, white chocolate coating' },
       ],
     },
     {
@@ -188,9 +194,9 @@ export const en: SiteContent = {
       price: 'NT$450 / set',
       badge: '',
       flavors: [
-        { name: 'Red Velvet', desc: 'white chocolate shell, heart details' },
-        { name: 'Classic Chocolate', desc: 'strawberry drizzle, "I ♥ U" lettering' },
-        { name: 'Vanilla', desc: 'pink shell, hand-piped hearts' },
+        { name: 'Red Marbling', desc: 'Vanilla cake, white chocolate coating' },
+        { name: 'Chocolate Sprinkles', desc: 'Chocolate cake, semi-sweet chocolate coating' },
+        { name: 'I ♥ U', desc: 'Red velvet cake, white chocolate coating' },
       ],
     },
     {
@@ -199,9 +205,9 @@ export const en: SiteContent = {
       price: 'NT$450 / set',
       badge: '',
       flavors: [
-        { name: 'Red Velvet', desc: 'pink shell, "BABY" lettering' },
-        { name: 'Vanilla', desc: 'white chocolate shell, pink accents' },
-        { name: 'Classic Chocolate', desc: 'cream shell, floral details' },
+        { name: 'BABY', desc: 'Chocolate cake, white chocolate coating' },
+        { name: 'Baby Feet', desc: 'Vanilla cake, white chocolate coating' },
+        { name: 'Onesie', desc: 'Red velvet cake, white chocolate coating' },
       ],
     },
     {
@@ -210,9 +216,9 @@ export const en: SiteContent = {
       price: 'NT$450 / set',
       badge: '',
       flavors: [
-        { name: 'Classic Chocolate', desc: 'baby-blue shell, "BABY" lettering' },
-        { name: 'Vanilla', desc: 'white chocolate shell, blue accents' },
-        { name: 'Red Velvet', desc: 'light-blue drizzle' },
+        { name: 'BABY', desc: 'Chocolate cake, white chocolate coating' },
+        { name: 'Baby Feet', desc: 'Vanilla cake, white chocolate coating' },
+        { name: 'Onesie', desc: 'Red velvet cake, white chocolate coating' },
       ],
     },
     {
@@ -221,9 +227,9 @@ export const en: SiteContent = {
       price: 'NT$450 / set',
       badge: '',
       flavors: [
-        { name: 'Vanilla', desc: 'cowboy hat hand-piped details' },
-        { name: 'Classic Chocolate', desc: 'spaceman-inspired colors' },
-        { name: 'Red Velvet', desc: 'little green alien design' },
+        { name: 'Sheriff', desc: 'Red velvet cake, white chocolate coating' },
+        { name: 'Cow Print', desc: 'Vanilla cake, white chocolate coating' },
+        { name: 'Alien', desc: 'Chocolate cake, white chocolate coating' },
       ],
     },
   ],
@@ -236,7 +242,7 @@ export const en: SiteContent = {
       id: 'pkg-gender-reveal',
       name: 'Gender Reveal',
       sizes: '15, 21, or 30 pieces',
-      photoLabels: ['Outside photo', 'Inside — the reveal'],
+      photoLabels: ['Outside photo', 'A pink and blue pair', 'Inside — the reveal'],
     },
   ],
   steps: [
@@ -263,7 +269,7 @@ export const en: SiteContent = {
     },
     {
       q: 'How far in advance should I order?',
-      a: 'We take orders every Thursday through Saturday, then make and ship everything the following Wednesday. For custom orders and party packages, reach out 1 to 2 weeks ahead of your event, especially around holidays. For weddings or larger events, feel free to reach out well in advance to book your date. A 30% deposit secures it.',
+      a: 'We take orders every Thursday through Saturday, then make and ship everything the following week. For custom orders and party packages, reach out 1 to 2 weeks ahead of your event, especially around holidays. For weddings or larger events, feel free to reach out well in advance to book your date. A 30% deposit secures it.',
     },
     {
       q: 'What about shipping and pickup?',

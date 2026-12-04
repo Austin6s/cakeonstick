@@ -403,6 +403,33 @@ for (const p of pages) {
       await expect(media.locator('[data-carousel-dot]').nth(1)).toHaveAttribute('aria-current', 'true');
     });
 
+    test('photos: the gift box tile, "coming soon" where there is no photo, the photo note', async ({ page }) => {
+      await page.goto(p.path);
+      // Seven sets to order, then the gift box: two photos and nothing to order.
+      await expect(page.locator('#shop .card:not(.is-picture) button[data-order]')).toHaveCount(7);
+      const box = page.locator('#shop .card.is-picture');
+      await expect(box).toHaveCount(1);
+      await expect(box.locator('img')).toHaveCount(2);
+      await expect(box.locator('[data-order], [data-order-media]')).toHaveCount(0);
+      // Its photo fills the whole tile, edge to edge (all that is left over is the card's border).
+      await box.scrollIntoViewIfNeeded();
+      const gap = await box.evaluate((card) => {
+        const tile = card.getBoundingClientRect();
+        const photo = card.querySelector('img')!.getBoundingClientRect();
+        return { tile: tile.height, width: tile.width - photo.width, height: tile.height - photo.height };
+      });
+      expect(gap.tile).toBeGreaterThan(200);
+      expect(gap.width).toBeLessThanOrEqual(2);
+      expect(gap.height).toBeLessThanOrEqual(2);
+      // A package with no photo says so; today that is Baby Shower and Wedding.
+      const empty = page.locator('#packages .card-empty');
+      await expect(empty).toHaveCount(2);
+      for (const panel of await empty.all()) await expect(panel.locator('p')).toHaveText(/\S/);
+      // The "photos may differ a little" note sits under both photo grids.
+      await expect(page.locator('#shop .photo-note')).toHaveText(/\S/);
+      await expect(page.locator('#packages .photo-note')).toHaveText(/\S/);
+    });
+
     test('the #nutrition link lands on the nutrition facts', async ({ page }) => {
       await page.goto(p.path + '#nutrition');
       await expect(page.locator('#nutrition h2')).toBeInViewport();
@@ -425,7 +452,7 @@ for (const p of pages) {
       const page = await context.newPage();
       await page.goto(p.path);
       await expect(page.locator('h1')).toBeVisible();
-      await expect(page.locator('#shop .card')).toHaveCount(7);
+      await expect(page.locator('#shop .card')).toHaveCount(8); // seven sets and the gift box
       await expect(page.locator('#packages .card')).toHaveCount(5);
       await expect(page.locator('.faq-item')).toHaveCount(4);
       await expect(page.locator('.facts')).toHaveCount(3);

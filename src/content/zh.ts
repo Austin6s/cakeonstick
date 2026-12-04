@@ -29,13 +29,18 @@ export const zh: SiteContent = {
     badge3: '歡迎客製主題',
     badge4: '小批量高品質',
     scheduleLead: '接單時間：每週四～週六。',
-    scheduleBody: '訂單於次週三製作並出貨。急單請另外私訊聯繫。',
+    scheduleBody: '訂單於隔週出貨。急單請另外私訊聯繫。',
     orderFlavorsLabel: '套組內容',
     shopEyebrow: '精選商品',
     shopTitle: '禮盒與日常甜點',
     shopNoteA: '點選任一商品即可快速訂購——訊息幫你寫好，按送出就完成。也可以私訊',
     shopNoteB: '或加',
     shopNoteC: '聊聊。',
+    photoNote: '因拍攝光線、螢幕顯示與手工製作等因素，實際顏色與細節可能與照片略有不同。',
+    photoComingSoon: '照片即將上線',
+    boxName: '3 支裝禮盒',
+    boxPhotoOpen: '打開的禮盒，內有三支蛋糕棒',
+    boxPhotoClosed: 'Cake on Stick 禮盒外觀',
     storyEyebrow: '品牌故事',
     storyTitle: '手工製作，用心出品',
     storyP1:
@@ -146,9 +151,9 @@ export const zh: SiteContent = {
       price: 'NT$400／組',
       badge: '',
       flavors: [
-        { name: '經典巧克力', desc: '黑巧克力外衣，巧克力淋面' },
-        { name: '香草', desc: '白巧克力外衣，經典淋面' },
-        { name: '紅絲絨', desc: '白巧克力外衣，經典淋面' },
+        { name: '香草', desc: '香草蛋糕，香草白巧克力淋面' },
+        { name: '雙重巧克力', desc: '巧克力蛋糕，苦甜巧克力淋面' },
+        { name: '紅絲絨', desc: '紅絲絨蛋糕，白巧克力淋面' },
       ],
     },
     {
@@ -156,8 +161,8 @@ export const zh: SiteContent = {
       name: '單一口味組',
       price: 'NT$400／組',
       badge: '',
-      photoLabels: ['經典巧克力照片', '香草照片', '紅絲絨照片'],
-      flavors: [{ name: '單一口味', desc: '三支同口味——經典巧克力、香草或紅絲絨任選一種' }],
+      photoLabels: ['雙重巧克力照片', '香草照片', '紅絲絨照片'],
+      flavors: [{ name: '單一口味', desc: '三支同口味——雙重巧克力、香草或紅絲絨任選一種' }],
     },
     {
       id: 'set-birthday',
@@ -165,9 +170,9 @@ export const zh: SiteContent = {
       price: 'NT$450／組',
       badge: '',
       flavors: [
-        { name: '經典巧克力', desc: '彩色淋面與糖粒' },
-        { name: '香草', desc: '繽紛糖珠，派對配色' },
-        { name: '紅絲絨', desc: '生日主題手繪裝飾' },
+        { name: '數字', desc: '巧克力蛋糕，白巧克力淋面' },
+        { name: '禮物', desc: '紅絲絨蛋糕，白巧克力淋面' },
+        { name: '氣球小熊', desc: '香草蛋糕，白巧克力淋面' },
       ],
     },
     {
@@ -176,9 +181,9 @@ export const zh: SiteContent = {
       price: 'NT$450／組',
       badge: '',
       flavors: [
-        { name: '紅絲絨', desc: '白巧克力外衣，愛心裝飾' },
-        { name: '經典巧克力', desc: '草莓淋面，「I ♥ U」字樣' },
-        { name: '香草', desc: '粉紅外衣，手繪愛心' },
+        { name: '紅色大理石', desc: '香草蛋糕，白巧克力淋面' },
+        { name: '巧克力糖珠', desc: '巧克力蛋糕，苦甜巧克力淋面' },
+        { name: 'I ♥ U', desc: '紅絲絨蛋糕，白巧克力淋面' },
       ],
     },
     {
@@ -187,9 +192,9 @@ export const zh: SiteContent = {
       price: 'NT$450／組',
       badge: '',
       flavors: [
-        { name: '紅絲絨', desc: '粉紅外衣，「BABY」字樣' },
-        { name: '香草', desc: '白巧克力外衣，粉色點綴' },
-        { name: '經典巧克力', desc: '奶油色外衣，小花裝飾' },
+        { name: 'BABY', desc: '巧克力蛋糕，白巧克力淋面' },
+        { name: '小腳丫', desc: '香草蛋糕，白巧克力淋面' },
+        { name: '包屁衣', desc: '紅絲絨蛋糕，白巧克力淋面' },
       ],
     },
     {
@@ -198,9 +203,9 @@ export const zh: SiteContent = {
       price: 'NT$450／組',
       badge: '',
       flavors: [
-        { name: '經典巧克力', desc: '粉藍外衣，「BABY」字樣' },
-        { name: '香草', desc: '白巧克力外衣，藍色點綴' },
-        { name: '紅絲絨', desc: '淺藍淋面裝飾' },
+        { name: 'BABY', desc: '巧克力蛋糕，白巧克力淋面' },
+        { name: '小腳丫', desc: '香草蛋糕，白巧克力淋面' },
+        { name: '包屁衣', desc: '紅絲絨蛋糕，白巧克力淋面' },
       ],
     },
     {
@@ -209,22 +214,22 @@ export const zh: SiteContent = {
       price: 'NT$450／組',
       badge: '',
       flavors: [
-        { name: '香草', desc: '牛仔帽主題手繪裝飾' },
-        { name: '經典巧克力', desc: '太空人配色' },
-        { name: '紅絲絨', desc: '綠色小怪物造型裝飾' },
+        { name: '警長格紋', desc: '紅絲絨蛋糕，白巧克力淋面' },
+        { name: '乳牛紋', desc: '香草蛋糕，白巧克力淋面' },
+        { name: '三眼怪', desc: '巧克力蛋糕，白巧克力淋面' },
       ],
     },
   ],
   packages: [
     { id: 'pkg-toy-story', name: "You've Got a Friend", sizes: '15／21／30 支' },
     { id: 'pkg-birthday', name: '生日', sizes: '15／21／30 支' },
-    { id: 'pkg-baby-shower', name: '寶寶', sizes: '15／21／30 支' },
+    { id: 'pkg-baby-shower', name: 'Baby Shower', sizes: '15／21／30 支' },
     { id: 'pkg-wedding', name: '婚禮', sizes: '15／21／30 支' },
     {
       id: 'pkg-gender-reveal',
       name: '性別揭曉',
       sizes: '15／21／30 支',
-      photoLabels: ['外觀照片', '內部揭曉照片'],
+      photoLabels: ['外觀照片', '粉紅與粉藍一對', '內部揭曉照片'],
     },
   ],
   steps: [
@@ -239,7 +244,7 @@ export const zh: SiteContent = {
     },
     {
       q: '需要提前多久下單？',
-      a: '我們每週四至週六接單，於次週三製作並出貨。客製訂單與派對套組，建議在活動前 1 至 2 週聯繫，節日前後請盡早。若是婚禮或大型活動，歡迎提早預約，支付 30% 訂金即可確認檔期。',
+      a: '我們每週四至週六接單，訂單於隔週出貨。客製訂單與派對套組，建議在活動前 1 至 2 週聯繫，節日前後請盡早。若是婚禮或大型活動，歡迎提早預約，支付 30% 訂金即可確認檔期。',
     },
     {
       q: '運費怎麼算？可以自取嗎？',

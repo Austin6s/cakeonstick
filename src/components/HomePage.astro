@@ -35,7 +35,7 @@ const site = content[lang];
 const t = site.strings;
 
 const price = (shown: string) => (settings.showPrices ? shown : t.dmForPricing);
-const cardLabels = { prev: t.prevPhoto, next: t.nextPhoto, photoN: t.photoN };
+const cardLabels = { prev: t.prevPhoto, next: t.nextPhoto, photoN: t.photoN, comingSoon: t.photoComingSoon };
 
 const products = site.products.map((p) => {
   const priceDisplay = price(p.price);
@@ -123,7 +123,18 @@ const followTiles = [
             </ProductCard>
           ))
         }
+        <!-- The gift box (a box of 3): a picture tile, nothing to order. -->
+        <ProductCard
+          id="gift-box"
+          name={t.boxName}
+          photos={photos['gift-box'] ?? []}
+          photoLabels={[t.boxPhotoOpen, t.boxPhotoClosed]}
+          badge={t.boxName}
+          labels={cardLabels}
+          pictureOnly
+        />
       </div>
+      <p class="photo-note">{t.photoNote}</p>
       <p class="section-note">
         {t.shopNoteA}
         <a href={links.igUrl} target="_blank" rel="noopener">{links.igHandle}</a>
@@ -158,6 +169,7 @@ const followTiles = [
           ))
         }
       </div>
+      <p class="photo-note">{t.photoNote}</p>
       <p class="section-note">
         {t.pkgMoreA}
         <a href="#contact">{t.pkgMoreLink}</a>{t.pkgMoreB}
