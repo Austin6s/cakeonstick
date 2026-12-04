@@ -4,6 +4,8 @@ What changed on cakeonstick.com, newest first. Versions follow `MAJOR.MINOR.PATC
 
 ## Unreleased
 
+## 1.1.0 - 2026-12-04
+
 ### Added
 
 - The gift box (box of 3), open and closed, as a picture at the end of the gift sets.
@@ -20,3 +22,7 @@ What changed on cakeonstick.com, newest first. Versions follow `MAJOR.MINOR.PATC
   and the FAQ.
 - The Chinese name of the Baby Shower package is now "Baby Shower" (it was 寶寶).
 - Full-size photos replace the small previews for every set and package.
+
+## 1.0.0 - 2026-11-17
+
+The site as first launched at cakeonstick.com. Not tagged: versions start with 1.1.0.
