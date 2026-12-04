@@ -1,5 +1,6 @@
-/* Cake on Stick — page styles. Values are the design's own (see the handoff's
-   CakeOnStickSite.dc.html); only the mechanism changed, from inline styles to classes. */
+/* Cake on Stick — page styles. They started as the design's own values (the handoff's
+   CakeOnStickSite.dc.html), moved from inline styles to classes. Where the site has since
+   changed at the owner's request (the light hero), this file is the one that is right. */
 
 /* ---------- Base ---------- */
 html {
