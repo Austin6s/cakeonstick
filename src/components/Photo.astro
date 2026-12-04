@@ -16,11 +16,10 @@ interface Props {
   class?: string;
   /** Load now and with high priority (the hero). Everything else loads lazily. */
   eager?: boolean;
-  quality?: number;
   [attr: `data-${string}`]: string | undefined;
 }
-const { src, alt, widths, sizes, class: cls, eager = false, quality, ...rest } = Astro.props;
-const { avif, webp } = await responsiveSources(src, widths, quality);
+const { src, alt, widths, sizes, class: cls, eager = false, ...rest } = Astro.props;
+const { avif, webp } = await responsiveSources(src, widths);
 ---
 
 <picture>
