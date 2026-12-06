@@ -102,13 +102,17 @@ for (const p of pages) {
       await page.waitForLoadState('load');
       const hero = await page.evaluate(() => {
         const shown = (document.querySelector('.hero-photo') as HTMLImageElement).currentSrc;
+        // The sizes the preload link offers the browser. Exactly one of them may be
+        // fetched, and it must be the one the hero shows.
+        const preload = document.querySelector('link[rel="preload"][as="image"]') as HTMLLinkElement;
+        const offered = preload.imageSrcset.split(',').map((one) => new URL(one.trim().split(/\s+/)[0], location.href).href);
         const fetched = performance
           .getEntriesByType('resource')
           .map((e) => e.name)
-          // Any hero cut (the classic set, or a season's set): only the one shown may be fetched.
-          .filter((name) => /\/hero-[a-z]+-trio\./.test(name));
-        return { shown, fetched: [...new Set(fetched)] };
+          .filter((name) => offered.includes(name));
+        return { shown, offered: offered.length, fetched: [...new Set(fetched)] };
       });
+      expect(hero.offered).toBeGreaterThan(1);
       expect(hero.fetched).toEqual([hero.shown]);
     });
 
@@ -395,6 +399,31 @@ for (const p of pages) {
       await page.keyboard.press('Escape');
       await expect(page.locator('#mobile-nav')).toBeHidden();
       await expect(button).toBeFocused();
+    });
+
+    test('header on a phone: the name beside the logo, in one row with the language switch and the menu', async ({ page }) => {
+      for (const width of [360, 390, 430]) {
+        await page.setViewportSize({ width, height: 740 });
+        await page.goto(p.path);
+        const name = page.locator('.site-header .brand span');
+        await expect(name).toBeVisible();
+        await expect(name).toHaveText('Cake on Stick');
+        const box = async (selector: string) => (await page.locator(selector).boundingBox())!;
+        const [mark, text, toggle, menu] = [
+          await box('.site-header .brand img'),
+          await box('.site-header .brand span'),
+          await box('.header-mobile .lang-toggle'),
+          await box('[data-menu-button]'),
+        ];
+        // Left to right with nothing overlapping, the name on one line, all inside the screen.
+        expect(mark.x + mark.width).toBeLessThanOrEqual(text.x);
+        expect(text.x + text.width).toBeLessThanOrEqual(toggle.x);
+        expect(toggle.x + toggle.width).toBeLessThanOrEqual(menu.x);
+        expect(menu.x + menu.width).toBeLessThanOrEqual(width);
+        expect(text.height).toBeLessThan(30);
+        expect(menu.width).toBeGreaterThanOrEqual(44);
+        expect(toggle.height).toBeGreaterThanOrEqual(44);
+      }
     });
 
     test('carousel: next arrow shows the second photo', async ({ page }) => {

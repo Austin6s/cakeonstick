@@ -79,6 +79,24 @@ html[data-season='christmas'] ::selection {
   text-decoration-color: var(--white);
 }
 
+/* ---------- The hero photo ---------- */
+/* The Christmas set in its gift box: a picture with its own background, so it gets the
+   frame the story photo has (the everyday hero photo is on white and needs none). */
+html[data-season='christmas'] .hero-photo {
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+@media (max-width: 767.98px) {
+  html[data-season='christmas'] .hero-photo {
+    width: 100%;
+    max-width: 480px;
+  }
+  html[data-season='christmas'] .hero-inner {
+    padding-top: 20px;
+    gap: 24px;
+  }
+}
+
 /* ---------- Snow in the hero ---------- */
 /* Hairline snowflakes, like the logo's own line, drifting down in front of the hero.
    Each flake is a full-height column that slides down by its own height, so the fall is a

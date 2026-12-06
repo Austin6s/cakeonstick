@@ -379,15 +379,47 @@ picture > source {
 .mobile-nav .cta {
   margin-top: 10px;
 }
-/* On phones the mark, language switch and menu button don't fit beside the wordmark
-   (it needs about 500px), so the wordmark is kept for screen readers only. */
+/* On phones the name still sits beside the mark: smaller, with everything in the bar drawn
+   closer together, so the mark, the name, the language switch and the menu button fit in
+   one row from 360px up. The mark's picture is wider than its drawing (empty space on both
+   sides); here it is cut to the drawing, which also lines it up with the page's left edge.
+   Below 360px the name takes two lines. */
 @media (max-width: 519.98px) {
-  .brand span {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
+  .header-bar {
+    gap: 10px;
+  }
+  .brand {
+    gap: 8px;
+    min-width: 0;
+  }
+  .brand img {
+    width: 38px;
+    object-fit: cover;
+  }
+  .brand span,
+  .brand:hover span {
+    /* 12.6px at 360px wide, growing to the full 18px by 450px. */
+    font-size: clamp(12px, 6vw - 9px, 18px);
+    letter-spacing: 0.12em;
+  }
+  .header-mobile {
+    gap: 6px;
+  }
+  /* Narrower, but each language still 44px wide to tap. */
+  .header-mobile .lang-toggle a {
+    padding: 8px 11px;
+    min-width: 44px;
+    justify-content: center;
+  }
+}
+@media (max-width: 359.98px) {
+  .brand {
+    flex-shrink: 1;
+  }
+  .brand span,
+  .brand:hover span {
+    white-space: normal;
+    line-height: 1.2;
   }
 }
 @media (min-width: 1240px) {
@@ -427,12 +459,6 @@ picture > source {
 .hero-copy {
   max-width: 560px;
 }
-.hero-logo {
-  width: 210px;
-  height: auto;
-  display: block;
-  margin: 0 0 28px 0;
-}
 /* Phones: the photo first, then the text; smaller so the order button stays near the top. */
 @media (max-width: 767.98px) {
   .hero-inner {
@@ -446,10 +472,6 @@ picture > source {
     width: 88%;
     max-width: 440px;
     margin: 0 auto;
-  }
-  .hero-logo {
-    width: 128px;
-    margin-bottom: 18px;
   }
 }
 .hero h1 {

@@ -5,9 +5,7 @@
  * trust badges and schedule, shop, party packages, story, process, follow, FAQ,
  * contact, nutrition, footer, and one quick-order dialog per set and package.
  */
-import { Image } from 'astro:assets';
 import logoCoral from '../assets/logo/logo-coral.png';
-import logoBlack from '../assets/logo/logo-black.png';
 import { content, settings } from '../content';
 import { photos } from '../content/photos';
 import type { Lang } from '../content/types';
@@ -72,7 +70,6 @@ const followTiles = ['set-classic', 'set-love', 'set-baby-girl', 'set-baby-boy']
     <section class="hero">
       <div class="hero-inner">
         <div class="hero-copy">
-          <Image src={logoBlack} alt="Cake on Stick" width={210} densities={[1, 2, 3]} class="hero-logo" loading="eager" />
           <h1>{t.heroTitle}</h1>
           <p class="hero-body">{featured ? t.holidayHeroBody : t.heroBody}</p>
           <div class="hero-ctas">

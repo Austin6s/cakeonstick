@@ -1,5 +1,5 @@
 import type { ImageMetadata } from 'astro';
-import heroChristmas from '../assets/photos/hero-christmas-trio.png';
+import giftBoxOpen from '../assets/photos/gift-box-open.png';
 import heroClassic from '../assets/photos/hero-classic-trio.png';
 import { settings } from '../content/settings';
 import christmasCss from '../styles/season-christmas.css?inline';
@@ -8,7 +8,8 @@ import christmasCss from '../styles/season-christmas.css?inline';
  * What a season changes, switched by `season` in src/content/settings.ts:
  *  - the look: its stylesheet, put in the page only while the season is on;
  *  - the set it promotes: in the bar across the top, in the hero, and marked in the shop;
- *  - the hero photo: that set, cut the same way as the classic one (scripts/make-images.mjs).
+ *  - the hero photo: a picture of that set, framed by the season's stylesheet (the everyday
+ *    hero is the classic set on white, with no frame).
  * Its words are the `holiday…` texts in the content files.
  */
 interface Season {
@@ -19,7 +20,7 @@ interface Season {
   css: string;
 }
 const SEASONS: Record<string, Season> = {
-  christmas: { name: 'christmas', featuredSet: 'set-christmas', hero: heroChristmas, css: christmasCss },
+  christmas: { name: 'christmas', featuredSet: 'set-christmas', hero: giftBoxOpen, css: christmasCss },
 };
 
 /** The season that is on, or null for the everyday site. */

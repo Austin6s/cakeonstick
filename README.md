@@ -20,8 +20,8 @@ The dev copy tells search engines not to index it.
 | Photos for a set, a package or the gift box tile | put the file in `src/assets/photos/`, then list it in `src/content/photos.ts` (one photo = plain image, several = carousel, none = "photo coming soon") |
 | Colours, type, spacing | `src/styles/tokens.css` |
 | Layout and styles | `src/components/` and `src/styles/site.css` |
-| Browser-tab icon, home-screen icon, link-preview image, hero photos | `node scripts/make-images.mjs` (after changing the logo mark, or the photo of a set the hero shows) |
-| The season: the Christmas look, the bar across the top, the hero promoting the Christmas set | `season` in `src/content/settings.ts`: `'christmas'` or `'none'`. The look is `src/styles/season-christmas.css`; the words are the `holiday…` texts in the two content files |
+| Browser-tab icon, home-screen icon, link-preview image, the everyday hero photo | `node scripts/make-images.mjs` (after changing the logo mark or the classic set photo) |
+| The season: the Christmas look, the bar across the top, the hero promoting the Christmas set | `season` in `src/content/settings.ts`: `'christmas'` or `'none'`. The look is `src/styles/season-christmas.css`; the words are the `holiday…` texts in the two content files; the hero photo and the set it promotes are named in `src/lib/season.ts` |
 
 There is no admin screen. Content lives in these files and changes go through a commit.
 
@@ -88,7 +88,8 @@ The checks that must pass before anything is published:
   host** and every URL in the output is on a short known list. This is the repo's
   "no Chinese servers" guard (see `AGENTS.md`).
 - `tests/site.spec.ts` (Playwright, in the Chrome, Firefox and Safari engines): no
-  sideways scrolling at 360, 768, 1280 and 1440 px; the header breakpoint; the quick-order
+  sideways scrolling at 360, 768, 1280 and 1440 px; the header breakpoint, and the name
+  beside the logo on a phone; the quick-order
   dialog (focus, Esc, backdrop); every way to order and to send the form (LINE on a phone,
   LINE on a computer, Instagram, email, a blocked pop-up, the Copy button); carousels; the
   gift box tile, "photo coming soon" and the photo note; the season's bar, hero and snow
