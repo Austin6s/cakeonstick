@@ -9,6 +9,7 @@ import pkgGenderRevealPair from '../assets/photos/pkg-gender-reveal-pair.png';
 import pkgGenderReveal from '../assets/photos/pkg-gender-reveal.png';
 import pkgToyStory from '../assets/photos/pkg-toy-story.png';
 import setBirthday from '../assets/photos/set-birthday.png';
+import setChristmas from '../assets/photos/set-christmas.png';
 import setClassic from '../assets/photos/set-classic.png';
 import setFriend from '../assets/photos/set-friend.png';
 import setSingleChocolate from '../assets/photos/set-single-chocolate.png';
@@ -22,6 +23,7 @@ import setSingleVanilla from '../assets/photos/set-single-vanilla.png';
  * import it here and list it under the id.
  */
 export const photos: Record<string, ImageMetadata[]> = {
+  'set-christmas': [setChristmas],
   'set-classic': [setClassic],
   'set-single': [setSingleChocolate, setSingleVanilla, setSingleRedVelvet],
   'set-birthday': [setBirthday],

@@ -7,5 +7,5 @@ export const settings = {
   contactEmail: 'cakeonstick2026@gmail.com',
   /** false shows "DM for pricing" in place of every price. */
   showPrices: true,
-  packagePrices: { p15: 'NT$2,200', p21: 'NT$2,900', p30: 'NT$3,999' },
+  packagePrices: { p15: 'NT$2,250', p21: 'NT$2,950', p30: 'NT$4,100' },
 };

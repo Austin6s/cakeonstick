@@ -534,6 +534,17 @@ picture > source {
   line-height: var(--leading-body);
   max-width: 560px;
 }
+/* How a package is packed: no gift boxes, which is why it costs less per piece than a set. */
+.packages-packaging {
+  margin: 12px 0 0 0;
+  font-size: var(--size-body-sm);
+  color: var(--text-secondary);
+  line-height: var(--leading-body);
+  max-width: 560px;
+}
+.packages-packaging strong {
+  color: var(--text-primary);
+}
 .card-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));

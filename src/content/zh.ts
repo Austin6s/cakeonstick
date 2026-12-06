@@ -52,6 +52,8 @@ export const zh: SiteContent = {
     pkgEyebrow: '派對套組',
     pkgTitle: '主題派對套組',
     pkgIntro: '預先設計好的主題套組——挑一個主題、選一個份量，其餘交給我們。',
+    pkgPackagingLead: '包裝方式：',
+    pkgPackagingBody: '每支獨立透明袋裝，統一裝入簡約黑／白色品牌貼紙飛機盒出貨（無附 3 入客製小禮盒）。',
     pkgCta: '快速訂購',
     pkgSize15: '15 支裝',
     pkgSize21: '21 支裝',
@@ -146,9 +148,20 @@ export const zh: SiteContent = {
   },
   products: [
     {
+      id: 'set-christmas',
+      name: '聖誕禮盒',
+      price: 'NT$500／組',
+      badge: '節慶限定',
+      flavors: [
+        { name: '雪人', desc: '紅絲絨蛋糕，白巧克力淋面' },
+        { name: '聖誕樹', desc: '香草蛋糕，白巧克力淋面' },
+        { name: '麋鹿', desc: '巧克力蛋糕，苦甜巧克力淋面' },
+      ],
+    },
+    {
       id: 'set-classic',
       name: '經典組',
-      price: 'NT$400／組',
+      price: 'NT$420／組',
       badge: '',
       flavors: [
         { name: '香草', desc: '香草蛋糕，香草白巧克力淋面' },
@@ -159,7 +172,7 @@ export const zh: SiteContent = {
     {
       id: 'set-single',
       name: '單一口味組',
-      price: 'NT$400／組',
+      price: 'NT$420／組',
       badge: '',
       photoLabels: ['雙重巧克力照片', '香草照片', '紅絲絨照片'],
       flavors: [{ name: '單一口味', desc: '三支同口味——雙重巧克力、香草或紅絲絨任選一種' }],
@@ -167,7 +180,7 @@ export const zh: SiteContent = {
     {
       id: 'set-birthday',
       name: '生日禮盒',
-      price: 'NT$450／組',
+      price: 'NT$500／組',
       badge: '',
       flavors: [
         { name: '數字', desc: '巧克力蛋糕，白巧克力淋面' },
@@ -178,7 +191,7 @@ export const zh: SiteContent = {
     {
       id: 'set-love',
       name: '愛的禮盒',
-      price: 'NT$450／組',
+      price: 'NT$500／組',
       badge: '',
       flavors: [
         { name: '紅色大理石', desc: '香草蛋糕，白巧克力淋面' },
@@ -189,7 +202,7 @@ export const zh: SiteContent = {
     {
       id: 'set-baby-girl',
       name: '女寶寶彌月禮盒',
-      price: 'NT$450／組',
+      price: 'NT$500／組',
       badge: '',
       flavors: [
         { name: 'BABY', desc: '巧克力蛋糕，白巧克力淋面' },
@@ -200,7 +213,7 @@ export const zh: SiteContent = {
     {
       id: 'set-baby-boy',
       name: '男寶寶彌月禮盒',
-      price: 'NT$450／組',
+      price: 'NT$500／組',
       badge: '',
       flavors: [
         { name: 'BABY', desc: '巧克力蛋糕，白巧克力淋面' },
@@ -211,7 +224,7 @@ export const zh: SiteContent = {
     {
       id: 'set-friend',
       name: "You've Got a Friend",
-      price: 'NT$450／組',
+      price: 'NT$500／組',
       badge: '',
       flavors: [
         { name: '警長格紋', desc: '紅絲絨蛋糕，白巧克力淋面' },

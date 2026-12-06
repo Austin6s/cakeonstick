@@ -135,7 +135,7 @@ The address is set in `astro.config.mjs` and the workflow; the repository variab
   direct link, and says so if the browser blocked the new tab, so the visitor can still
   send it when an app does not open (a pop-up blocker, no mail app, an in-app browser).
 - Search engines: each language has its own title and description, `hreflang` links, a
-  sitemap, and structured data (the business, the seven sets with prices, the FAQ) built
+  sitemap, and structured data (the business, every gift set with its price, the FAQ) built
   from the content files.
 
 `cake-on-stick-handoff/` is the original design handoff (the prototype, design system and

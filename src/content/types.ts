@@ -106,6 +106,9 @@ export interface Strings {
   pkgEyebrow: string;
   pkgTitle: string;
   pkgIntro: string;
+  /** Under the intro: how a party package is packed (no gift boxes, which is why it costs less per piece). */
+  pkgPackagingLead: string;
+  pkgPackagingBody: string;
   pkgCta: string;
   pkgSize15: string;
   pkgSize21: string;

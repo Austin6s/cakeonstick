@@ -405,8 +405,8 @@ for (const p of pages) {
 
     test('photos: the gift box tile, "coming soon" where there is no photo, the photo note', async ({ page }) => {
       await page.goto(p.path);
-      // Seven sets to order, then the gift box: two photos and nothing to order.
-      await expect(page.locator('#shop .card:not(.is-picture) button[data-order]')).toHaveCount(7);
+      // Eight sets to order, then the gift box: two photos and nothing to order.
+      await expect(page.locator('#shop .card:not(.is-picture) button[data-order]')).toHaveCount(8);
       const box = page.locator('#shop .card.is-picture');
       await expect(box).toHaveCount(1);
       await expect(box.locator('img')).toHaveCount(2);
@@ -433,6 +433,29 @@ for (const p of pages) {
       await expect(page.locator('#packages .photo-note')).toHaveText(/\S/);
     });
 
+    test('the Christmas set: its tag, its photo and its three pieces in the order dialog', async ({ page }) => {
+      await page.goto(p.path);
+      const card = page.locator('#shop .card', { has: page.locator('[data-order="set-christmas"]') });
+      await expect(card.locator('.card-badge')).toHaveText(p.name === 'zh' ? '節慶限定' : 'Holiday Edition');
+      await expect(card.locator('img.photo')).toHaveCount(1);
+      await card.locator('[data-order="set-christmas"]').click();
+      const dialog = page.locator('#order-set-christmas');
+      await expect(dialog).toBeVisible();
+      await expect(dialog).toContainText(p.name === 'zh' ? '雪人' : 'Snowman');
+      await expect(dialog).toContainText(p.name === 'zh' ? '聖誕樹' : 'Christmas Tree');
+      await expect(dialog).toContainText(p.name === 'zh' ? '麋鹿' : 'Reindeer');
+      await expect(dialog).toContainText('NT$500');
+    });
+
+    test('party packages: the packaging note sits above the cards', async ({ page }) => {
+      await page.goto(p.path);
+      const note = page.locator('#packages .packages-packaging');
+      await expect(note).toContainText(p.name === 'zh' ? '包裝方式：每支獨立透明袋裝' : 'Packaging: Individually packed');
+      const noteBox = await note.boundingBox();
+      const firstCard = await page.locator('#packages .card').first().boundingBox();
+      expect(noteBox!.y + noteBox!.height).toBeLessThanOrEqual(firstCard!.y);
+    });
+
     test('the #nutrition link lands on the nutrition facts', async ({ page }) => {
       await page.goto(p.path + '#nutrition');
       await expect(page.locator('#nutrition h2')).toBeInViewport();
@@ -455,7 +478,7 @@ for (const p of pages) {
       const page = await context.newPage();
       await page.goto(p.path);
       await expect(page.locator('h1')).toBeVisible();
-      await expect(page.locator('#shop .card')).toHaveCount(8); // seven sets and the gift box
+      await expect(page.locator('#shop .card')).toHaveCount(9); // eight sets and the gift box
       await expect(page.locator('#packages .card')).toHaveCount(5);
       await expect(page.locator('.faq-item')).toHaveCount(4);
       await expect(page.locator('.facts')).toHaveCount(3);

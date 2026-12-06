@@ -54,6 +54,9 @@ export const en: SiteContent = {
     pkgEyebrow: 'Party Packages',
     pkgTitle: 'Pre-designed themed packages',
     pkgIntro: "Ready-designed themes — pick one, pick a size, and we'll handle the rest.",
+    pkgPackagingLead: 'Packaging: ',
+    pkgPackagingBody:
+      'Individually packed and packed together in a black/white mailer box with brand logo sticker (individual 3-piece gift boxes not included).',
     pkgCta: 'Quick Order',
     pkgSize15: 'Set of 15',
     pkgSize21: 'Set of 21',
@@ -157,9 +160,20 @@ export const en: SiteContent = {
   },
   products: [
     {
+      id: 'set-christmas',
+      name: 'Christmas Set',
+      price: 'NT$500 / set',
+      badge: 'Holiday Edition',
+      flavors: [
+        { name: 'Snowman', desc: 'Red velvet cake, white chocolate coating' },
+        { name: 'Christmas Tree', desc: 'Vanilla cake, white chocolate coating' },
+        { name: 'Reindeer', desc: 'Chocolate cake, semi-sweet chocolate coating' },
+      ],
+    },
+    {
       id: 'set-classic',
       name: 'Classic Set',
-      price: 'NT$400 / set',
+      price: 'NT$420 / set',
       badge: '',
       flavors: [
         { name: 'Vanilla', desc: 'Vanilla cake, vanilla white chocolate coating' },
@@ -170,7 +184,7 @@ export const en: SiteContent = {
     {
       id: 'set-single',
       name: 'Single Flavor Set',
-      price: 'NT$400 / set',
+      price: 'NT$420 / set',
       badge: '',
       photoLabels: ['Double Chocolate photo', 'Vanilla photo', 'Red Velvet photo'],
       flavors: [
@@ -180,7 +194,7 @@ export const en: SiteContent = {
     {
       id: 'set-birthday',
       name: 'Birthday Set',
-      price: 'NT$450 / set',
+      price: 'NT$500 / set',
       badge: '',
       flavors: [
         { name: 'Number', desc: 'Chocolate cake, white chocolate coating' },
@@ -191,7 +205,7 @@ export const en: SiteContent = {
     {
       id: 'set-love',
       name: 'Love Set',
-      price: 'NT$450 / set',
+      price: 'NT$500 / set',
       badge: '',
       flavors: [
         { name: 'Red Marbling', desc: 'Vanilla cake, white chocolate coating' },
@@ -202,7 +216,7 @@ export const en: SiteContent = {
     {
       id: 'set-baby-girl',
       name: 'Baby Girl Newborn Set',
-      price: 'NT$450 / set',
+      price: 'NT$500 / set',
       badge: '',
       flavors: [
         { name: 'BABY', desc: 'Chocolate cake, white chocolate coating' },
@@ -213,7 +227,7 @@ export const en: SiteContent = {
     {
       id: 'set-baby-boy',
       name: 'Baby Boy Newborn Set',
-      price: 'NT$450 / set',
+      price: 'NT$500 / set',
       badge: '',
       flavors: [
         { name: 'BABY', desc: 'Chocolate cake, white chocolate coating' },
@@ -224,7 +238,7 @@ export const en: SiteContent = {
     {
       id: 'set-friend',
       name: "You've Got a Friend Set",
-      price: 'NT$450 / set',
+      price: 'NT$500 / set',
       badge: '',
       flavors: [
         { name: 'Sheriff', desc: 'Red velvet cake, white chocolate coating' },
