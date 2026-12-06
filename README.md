@@ -20,7 +20,8 @@ The dev copy tells search engines not to index it.
 | Photos for a set, a package or the gift box tile | put the file in `src/assets/photos/`, then list it in `src/content/photos.ts` (one photo = plain image, several = carousel, none = "photo coming soon") |
 | Colours, type, spacing | `src/styles/tokens.css` |
 | Layout and styles | `src/components/` and `src/styles/site.css` |
-| Browser-tab icon, home-screen icon, link-preview image, hero photo | `node scripts/make-images.mjs` (after changing the logo mark or the classic set photo) |
+| Browser-tab icon, home-screen icon, link-preview image, hero photos | `node scripts/make-images.mjs` (after changing the logo mark, or the photo of a set the hero shows) |
+| The season: the Christmas look, the bar across the top, the hero promoting the Christmas set | `season` in `src/content/settings.ts`: `'christmas'` or `'none'`. The look is `src/styles/season-christmas.css`; the words are the `holiday…` texts in the two content files |
 
 There is no admin screen. Content lives in these files and changes go through a commit.
 
@@ -90,7 +91,8 @@ The checks that must pass before anything is published:
   sideways scrolling at 360, 768, 1280 and 1440 px; the header breakpoint; the quick-order
   dialog (focus, Esc, backdrop); every way to order and to send the form (LINE on a phone,
   LINE on a computer, Instagram, email, a blocked pop-up, the Copy button); carousels; the
-  gift box tile, "photo coming soon" and the photo note; the language rule and memory; the
+  gift box tile, "photo coming soon" and the photo note; the season's bar, hero and snow
+  (skipped while the season is off); the language rule and memory; the
   `#nutrition` link; and that the page renders with JavaScript off. The tests never
   contact LINE, Instagram or a mail server: they check the links and what gets copied.
 
@@ -121,6 +123,8 @@ The address is set in `astro.config.mjs` and the workflow; the repository variab
 - Fonts: Poppins and Inter are served from the site itself. Chinese text uses the Chinese
   font already on the visitor's device (downloading Noto Sans TC cost about 1.2 MB).
 - The quick-order dialog is a native `<dialog>`.
+- A season is one setting (`src/lib/season.ts` says what it switches). Its stylesheet is put
+  in the page only while the season is on, so the everyday site carries none of it.
 - Ordering and the contact form send nothing to a server. They write the message and
   hand it to an app, by the same rules in both places (`src/scripts/site.ts`):
 

@@ -1,4 +1,5 @@
 import { expect, test, type Browser, type BrowserContext, type Page } from '@playwright/test';
+import { settings } from '../src/content/settings';
 
 const pages = [
   { name: 'zh', path: './', htmlLang: 'zh-Hant-TW' },
@@ -104,7 +105,8 @@ for (const p of pages) {
         const fetched = performance
           .getEntriesByType('resource')
           .map((e) => e.name)
-          .filter((name) => name.includes('hero-classic-trio'));
+          // Any hero cut (the classic set, or a season's set): only the one shown may be fetched.
+          .filter((name) => /\/hero-[a-z]+-trio\./.test(name));
         return { shown, fetched: [...new Set(fetched)] };
       });
       expect(hero.fetched).toEqual([hero.shown]);
@@ -445,6 +447,36 @@ for (const p of pages) {
       await expect(dialog).toContainText(p.name === 'zh' ? '聖誕樹' : 'Christmas Tree');
       await expect(dialog).toContainText(p.name === 'zh' ? '麋鹿' : 'Reindeer');
       await expect(dialog).toContainText('NT$500');
+    });
+
+    test('Christmas season: the bar and the hero both order the Christmas set', async ({ page }) => {
+      test.skip(settings.season !== 'christmas', 'the Christmas season is off');
+      await page.goto(p.path);
+      await expect(page.locator('html')).toHaveAttribute('data-season', 'christmas');
+      const dialog = page.locator('#order-set-christmas');
+      for (const place of ['.season-bar', '.hero']) {
+        const opener = page.locator(`${place} [data-order="set-christmas"]`);
+        await opener.click();
+        await expect(dialog).toBeVisible();
+        await page.keyboard.press('Escape');
+        await expect(dialog).toBeHidden();
+        await expect(opener).toBeFocused();
+      }
+      // The hero shows the Christmas set, and the shop marks it.
+      await expect(page.locator('.hero img.hero-photo')).toHaveAttribute('alt', p.name === 'zh' ? '聖誕禮盒' : 'Christmas Set');
+      await expect(page.locator('#shop .card.is-featured [data-order="set-christmas"]')).toHaveCount(1);
+    });
+
+    test('Christmas season: the snow is decoration, and stays still when reduced motion is asked for', async ({ page }) => {
+      test.skip(settings.season !== 'christmas', 'the Christmas season is off');
+      await page.goto(p.path);
+      const snow = page.locator('.hero .snow');
+      await expect(snow).toHaveAttribute('aria-hidden', 'true');
+      await expect(snow).toHaveCSS('pointer-events', 'none');
+      const flake = snow.locator('.snow-flake').first();
+      await expect(flake).toHaveCSS('animation-name', 'snow-fall');
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await expect(flake).toHaveCSS('animation-name', 'none');
     });
 
     test('party packages: the packaging note sits above the cards', async ({ page }) => {

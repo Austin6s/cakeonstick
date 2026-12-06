@@ -157,6 +157,11 @@ export const en: SiteContent = {
     nutritionServingSize: 'Net Weight: 50 g ± 5 g (per piece)',
     ingredientsLabel: 'Ingredients',
     nutritionBack: '← Back to Home',
+    holidayBar: 'The Christmas Set is here for the holidays.',
+    holidayBarCta: 'Order now',
+    holidayHeroBody:
+      'A Snowman, a Christmas Tree and a Reindeer in one gift box. Handmade, and only for the holidays.',
+    holidayHeroCta: 'Order the Christmas Set',
   },
   products: [
     {

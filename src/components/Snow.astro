@@ -1,0 +1,41 @@
+---
+/**
+ * Snow in the hero, for the Christmas season: a few hairline snowflakes drifting down.
+ * Decoration only: hidden from screen readers, never in the way of a click, and still for
+ * visitors who ask for reduced motion (styles in src/styles/season-christmas.css).
+ *
+ * Each flake: x = where across the hero (%), s = size (px), o = opacity, d = seconds to fall,
+ * y = where it rests when motion is off (% of the hero's height). The values are fixed, not
+ * random, so every build of the page is the same. A flake starts part-way through its fall
+ * (a negative delay), so the snow is already falling when the page appears.
+ */
+import Snowflake from './Snowflake.astro';
+
+const flakes = [
+  { x: 3, s: 22, o: 0.3, d: 26, y: 12 },
+  { x: 11, s: 14, o: 0.22, d: 19, y: 58 },
+  { x: 19, s: 28, o: 0.2, d: 31, y: 82 },
+  { x: 28, s: 16, o: 0.26, d: 22, y: 6 },
+  { x: 37, s: 12, o: 0.2, d: 17, y: 40 },
+  { x: 46, s: 24, o: 0.24, d: 28, y: 70 },
+  { x: 55, s: 14, o: 0.22, d: 20, y: 18 },
+  { x: 63, s: 30, o: 0.18, d: 33, y: 90 },
+  { x: 71, s: 16, o: 0.26, d: 23, y: 30 },
+  { x: 80, s: 12, o: 0.2, d: 18, y: 64 },
+  { x: 88, s: 26, o: 0.22, d: 29, y: 8 },
+  { x: 95, s: 16, o: 0.28, d: 21, y: 48 },
+];
+---
+
+<div class="snow" aria-hidden="true">
+  {
+    flakes.map((f) => (
+      <span
+        class="snow-flake"
+        style={`--x:${f.x}%;--s:${f.s}px;--o:${f.o};--d:${f.d}s;--delay:-${((f.d * f.y) / 100).toFixed(1)}s;--y:${f.y}%`}
+      >
+        <Snowflake />
+      </span>
+    ))
+  }
+</div>

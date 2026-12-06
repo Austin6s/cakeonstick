@@ -198,6 +198,11 @@ export interface Strings {
   nutritionServingSize: string;
   ingredientsLabel: string;
   nutritionBack: string;
+  /** While a season is on (src/lib/season.ts): the bar across the top, and the hero. */
+  holidayBar: string;
+  holidayBarCta: string;
+  holidayHeroBody: string;
+  holidayHeroCta: string;
 }
 
 export interface SiteContent {

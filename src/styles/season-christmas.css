@@ -1,0 +1,176 @@
+/* The Christmas season: everything that changes the look while `season` in
+   src/content/settings.ts is 'christmas'. It is put in the page only then
+   (src/lib/season.ts), so with the season off no visitor downloads it.
+   The brand's coral stays the red; evergreen is the season's second colour. */
+html[data-season='christmas'] {
+  --season-green: #1d4a39;
+  --season-green-deep: #143629;
+  /* Text and lines on the evergreen surfaces: tinted from the green, not grey. */
+  --season-green-soft: #cfe3d8;
+  --season-green-muted: #a4c7b6;
+  /* The tinted sections turn from blush to snow. */
+  --bg-surface-tint: #f1f7f3;
+}
+html[data-season='christmas'] ::selection {
+  background: var(--season-green);
+  color: var(--white);
+}
+
+/* ---------- The bar across the top ---------- */
+.season-bar {
+  background: var(--season-green);
+  color: var(--white);
+}
+/* A candy-cane trim between the bar and the header. */
+.season-bar::after {
+  content: '';
+  display: block;
+  height: 4px;
+  background: repeating-linear-gradient(-45deg, var(--coral-500) 0 8px, var(--white) 8px 16px);
+}
+.season-bar-inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--container-pad);
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  font-size: 14px;
+  line-height: 1.45;
+}
+/* One row at every width: on a narrow phone the sentence wraps beside the button. */
+.season-bar p {
+  margin: 0;
+  padding: 10px 0;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: var(--weight-medium);
+}
+.season-bar svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: var(--season-green-soft);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}
+.season-bar-cta {
+  appearance: none;
+  border: 0;
+  background: none;
+  flex: none;
+  min-height: 44px;
+  padding: 0 4px;
+  white-space: nowrap;
+  font: inherit;
+  font-weight: var(--weight-semibold);
+  color: var(--white);
+  text-decoration: underline;
+  text-decoration-color: var(--season-green-muted);
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+.season-bar-cta:hover {
+  text-decoration-color: var(--white);
+}
+
+/* ---------- Snow in the hero ---------- */
+/* Hairline snowflakes, like the logo's own line, drifting down in front of the hero.
+   Each flake is a full-height column that slides down by its own height, so the fall is a
+   transform (cheap to animate) whatever the hero's height. Placement is in Snow.astro. */
+html[data-season='christmas'] .hero {
+  position: relative;
+  overflow: hidden;
+}
+.snow {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.snow-flake {
+  position: absolute;
+  top: 0;
+  left: var(--x);
+  width: var(--s);
+  height: 100%;
+  animation: snow-fall var(--d) linear var(--delay) infinite;
+}
+.snow-flake svg {
+  display: block;
+  width: var(--s);
+  height: var(--s);
+  fill: none;
+  stroke: var(--season-green);
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  opacity: var(--o);
+  animation: snow-sway calc(var(--d) / 4) ease-in-out var(--delay) infinite alternate;
+}
+@keyframes snow-fall {
+  from {
+    transform: translateY(-8%);
+  }
+  to {
+    transform: translateY(104%);
+  }
+}
+@keyframes snow-sway {
+  from {
+    transform: translateX(-10px) rotate(-25deg);
+  }
+  to {
+    transform: translateX(10px) rotate(35deg);
+  }
+}
+/* Reduced motion: the flakes stay where they are, scattered down the hero. */
+@media (prefers-reduced-motion: reduce) {
+  .snow-flake {
+    animation: none;
+    transform: translateY(var(--y));
+  }
+  .snow-flake svg {
+    animation: none;
+  }
+}
+
+/* ---------- The season's set in the shop ---------- */
+/* A ring two pixels wide: the card's own border, and one more pixel outside it. */
+html[data-season='christmas'] .card.is-featured,
+html[data-season='christmas'] .card.is-featured:hover {
+  border-color: var(--season-green);
+  box-shadow: 0 0 0 1px var(--season-green);
+}
+html[data-season='christmas'] .card.is-featured:hover {
+  box-shadow:
+    0 0 0 1px var(--season-green),
+    var(--shadow-md);
+}
+html[data-season='christmas'] .card.is-featured .card-badge {
+  background: var(--season-green);
+}
+
+/* ---------- Footer ---------- */
+html[data-season='christmas'] .site-footer {
+  background: var(--season-green-deep);
+}
+html[data-season='christmas'] .footer-blurb,
+html[data-season='christmas'] .footer-links a {
+  color: var(--season-green-soft);
+}
+html[data-season='christmas'] .footer-links.is-follow a {
+  color: var(--white);
+}
+html[data-season='christmas'] .footer-head,
+html[data-season='christmas'] .footer-copy {
+  color: var(--season-green-muted);
+}
+html[data-season='christmas'] .footer-copy {
+  border-top-color: #2f5d4b;
+}

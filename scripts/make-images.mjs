@@ -1,5 +1,5 @@
 // Makes the images that are derived from the brand assets. Run by hand
-// (`node scripts/make-images.mjs`) after the logo mark or the classic set photo changes;
+// (`node scripts/make-images.mjs`) after the logo mark or a hero set's photo changes;
 // the results are committed.
 //
 //   public/favicon-16.png, -32.png, -96.png   the browser-tab icon: the logo mark in black on
@@ -7,10 +7,12 @@
 //   public/apple-touch-icon.png               the home-screen icon: the mark in white on coral
 //   public/og.jpg                             the link-preview image
 //   src/assets/photos/hero-classic-trio.png   the hero photo: the classic set, cut close
+//   src/assets/photos/hero-christmas-trio.png the hero photo while the Christmas season is on
 import sharp from 'sharp';
 
 const mark = 'src/assets/logo/logo-black-icon.png';
 const classicSet = 'src/assets/photos/set-classic.png';
+const christmasSet = 'src/assets/photos/set-christmas.png';
 const coral = { r: 0xff, g: 0x5a, b: 0x56 };
 const white = { r: 255, g: 255, b: 255 };
 const black = { r: 0x11, g: 0x11, b: 0x11 }; // the logo's own black
@@ -82,11 +84,16 @@ await sharp({ create: { width: 180, height: 180, channels: 4, background: { ...c
   .png({ compressionLevel: 9, palette: true })
   .toFile('public/apple-touch-icon.png');
 
-// ---------- The classic set, for the hero and for link previews ----------
-// The set photo is mostly white space around the three cakesicles. Its background is pure
-// white, the same as the hero's, so a closer cut shows no edge on the page.
-const trio = await sharp(classicSet).extract({ left: 60, top: 420, width: 960, height: 660 }).toBuffer();
-await sharp(trio).png({ compressionLevel: 9, adaptiveFiltering: true }).toFile('src/assets/photos/hero-classic-trio.png');
+// ---------- The hero photos and the link-preview image ----------
+// A set photo is mostly white space around the three cakesicles. Its background is pure
+// white, the same as the hero's, so a closer cut shows no edge on the page. Every cut is
+// the same size, with the three in the middle, so the hero's layout does not change.
+const cut = (photo, left, top) => sharp(photo).extract({ left, top, width: 960, height: 660 }).toBuffer();
+const savePng = (image, file) => sharp(image).png({ compressionLevel: 9, adaptiveFiltering: true }).toFile(file);
+const trio = await cut(classicSet, 60, 420);
+await savePng(trio, 'src/assets/photos/hero-classic-trio.png');
+// The Christmas set: the hero photo while the season is on (src/lib/season.ts).
+await savePng(await cut(christmasSet, 48, 383), 'src/assets/photos/hero-christmas-trio.png');
 
 // Link preview (1200 x 630): the three in the middle.
 await sharp({ create: { width: 1200, height: 630, channels: 3, background: white } })
@@ -94,4 +101,4 @@ await sharp({ create: { width: 1200, height: 630, channels: 3, background: white
   .jpeg({ quality: 86, mozjpeg: true })
   .toFile('public/og.jpg');
 
-console.log('Wrote the tab icons, the home-screen icon, the link-preview image and the hero photo.');
+console.log('Wrote the tab icons, the home-screen icon, the link-preview image and the hero photos.');

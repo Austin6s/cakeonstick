@@ -22,6 +22,8 @@ interface Props {
   photoOpensOrder?: boolean;
   /** A picture tile: nothing to order, the photo fills the whole card. */
   pictureOnly?: boolean;
+  /** The set a season promotes: the season's stylesheet marks it. */
+  featured?: boolean;
 }
 const {
   id,
@@ -32,12 +34,13 @@ const {
   labels,
   photoOpensOrder = false,
   pictureOnly = false,
+  featured = false,
 } = Astro.props;
 const widths = [320, 480, 640, 800, 1080];
 const sizes = '(min-width: 1240px) 280px, (min-width: 584px) 46vw, 92vw';
 ---
 
-<div class:list={['card', { 'is-picture': pictureOnly }]}>
+<div class:list={['card', { 'is-picture': pictureOnly, 'is-featured': featured }]}>
   <div class="card-media" data-carousel={photos.length > 1 ? '' : undefined}>
     {
       photos.length === 0 && (

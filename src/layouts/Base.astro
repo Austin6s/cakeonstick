@@ -10,11 +10,11 @@ import '@fontsource/poppins/latin-700.css';
 import '../styles/tokens.css';
 import '../styles/site.css';
 import { getImage } from 'astro:assets';
-import hero from '../assets/photos/hero-classic-trio.png';
 import { content, settings } from '../content';
 import { photos } from '../content/photos';
 import type { Lang } from '../content/types';
 import { HERO, responsiveSources } from '../lib/images';
+import { heroPhoto, season } from '../lib/season';
 import { absoluteUrl, assetPath, buildInfo, homePath, isProduction, links, priceInTwd } from '../lib/site';
 
 interface Props {
@@ -26,7 +26,7 @@ const { htmlLang, strings: t } = site;
 const canonical = absoluteUrl(homePath(lang));
 const home = absoluteUrl(homePath('zh'));
 const ogImage = absoluteUrl(assetPath('og.jpg'));
-const heroSources = await responsiveSources(hero, HERO.widths);
+const heroSources = await responsiveSources(heroPhoto, HERO.widths);
 
 // What search engines read about the business: who it is, what it sells and for how
 // much, and the FAQ. Built from the same content files as the page, so it can't drift.
@@ -99,7 +99,7 @@ const structuredData = {
 ---
 
 <!doctype html>
-<html lang={htmlLang}>
+<html lang={htmlLang} data-season={season?.name}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -136,6 +136,8 @@ const structuredData = {
       imagesizes={HERO.sizes}
       fetchpriority="high"
     />
+    {/* The season's look, only while it is on. After the site's stylesheet in effect: its rules are more specific. */}
+    {season && <style is:inline set:html={season.css} />}
     <script type="application/ld+json" is:inline set:html={JSON.stringify(structuredData).replace(/</g, '\\u003c')} />
   </head>
   <body>

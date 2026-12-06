@@ -145,6 +145,10 @@ export const zh: SiteContent = {
     nutritionServingSize: '淨重：50公克 ± 5公克（單支）',
     ingredientsLabel: '成分',
     nutritionBack: '← 返回首頁',
+    holidayBar: '聖誕禮盒登場，節慶限定。',
+    holidayBarCta: '立即訂購',
+    holidayHeroBody: '雪人、聖誕樹與麋鹿，裝成一盒禮物。純手工製作，節慶限定。',
+    holidayHeroCta: '訂購聖誕禮盒',
   },
   products: [
     {

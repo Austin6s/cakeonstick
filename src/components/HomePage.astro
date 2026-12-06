@@ -1,18 +1,19 @@
 ---
 /**
- * The whole one-page site for one language. Sections, in order: header, hero,
+ * The whole one-page site for one language. Sections, in order: the season's bar (while
+ * a season is on, see src/lib/season.ts), header, hero,
  * trust badges and schedule, shop, party packages, story, process, follow, FAQ,
  * contact, nutrition, footer, and one quick-order dialog per set and package.
  */
 import { Image } from 'astro:assets';
 import logoCoral from '../assets/logo/logo-coral.png';
 import logoBlack from '../assets/logo/logo-black.png';
-import hero from '../assets/photos/hero-classic-trio.png';
 import { content, settings } from '../content';
 import { photos } from '../content/photos';
 import type { Lang } from '../content/types';
 import Base from '../layouts/Base.astro';
 import { HERO } from '../lib/images';
+import { heroPhoto, heroSetId, season } from '../lib/season';
 import { links } from '../lib/site';
 import Badge from './Badge.astro';
 import Button from './Button.astro';
@@ -22,7 +23,9 @@ import Header from './Header.astro';
 import OrderDialog from './OrderDialog.astro';
 import Photo from './Photo.astro';
 import ProductCard from './ProductCard.astro';
+import SeasonBar from './SeasonBar.astro';
 import SectionHeading from './SectionHeading.astro';
+import Snow from './Snow.astro';
 
 interface Props {
   lang: Lang;
@@ -49,6 +52,8 @@ const packageRows = [
   { label: t.pkgSize30, value: price(settings.packagePrices.p30) },
 ];
 const nameOf = (id: string) => site.products.find((p) => p.id === id)?.name ?? 'Cake on Stick';
+// The set the season promotes, if a season is on and the set is in the shop.
+const featured = products.find((p) => p.id === season?.featuredSet);
 // The four photos in the follow section: the first photo of four of the sets.
 const followTiles = ['set-classic', 'set-love', 'set-baby-girl', 'set-baby-boy'].flatMap((id) => {
   const set = products.find((p) => p.id === id);
@@ -59,6 +64,7 @@ const followTiles = ['set-classic', 'set-love', 'set-baby-girl', 'set-baby-boy']
 <Base lang={lang}>
   <slot name="head-first" slot="head-first" />
   <a class="skip-link" href="#main">{t.skipToContent}</a>
+  {featured && <SeasonBar setId={featured.id} label={featured.name} text={t.holidayBar} cta={t.holidayBarCta} />}
   <Header lang={lang} t={t} />
 
   <main id="main">
@@ -68,16 +74,30 @@ const followTiles = ['set-classic', 'set-love', 'set-baby-girl', 'set-baby-boy']
         <div class="hero-copy">
           <Image src={logoBlack} alt="Cake on Stick" width={210} densities={[1, 2, 3]} class="hero-logo" loading="eager" />
           <h1>{t.heroTitle}</h1>
-          <p class="hero-body">{t.heroBody}</p>
+          <p class="hero-body">{featured ? t.holidayHeroBody : t.heroBody}</p>
           <div class="hero-ctas">
-            <Button variant="primary" size="lg" href="#contact">{t.heroCtaPrimary}</Button>
-            <Button variant="secondary" size="lg" href={links.igUrl} newTab>{t.heroCtaSecondary}</Button>
+            {
+              // In season the first button orders the season's set, and the custom order
+              // moves to second place (Instagram is still in the header and further down).
+              featured ? (
+                <>
+                  <Button variant="primary" size="lg" data-order={featured.id}>{t.holidayHeroCta}</Button>
+                  <Button variant="secondary" size="lg" href="#contact">{t.heroCtaPrimary}</Button>
+                </>
+              ) : (
+                <>
+                  <Button variant="primary" size="lg" href="#contact">{t.heroCtaPrimary}</Button>
+                  <Button variant="secondary" size="lg" href={links.igUrl} newTab>{t.heroCtaSecondary}</Button>
+                </>
+              )
+            }
             <a class="btn-line" href={links.lineAddUrl} target="_blank" rel="noopener" data-line-add>{t.followLineCta}</a>
           </div>
           <p class="hero-note">{t.heroNote}</p>
         </div>
-        <Photo src={hero} alt={nameOf('set-classic')} widths={HERO.widths} sizes={HERO.sizes} class="hero-photo" eager />
+        <Photo src={heroPhoto} alt={nameOf(heroSetId)} widths={HERO.widths} sizes={HERO.sizes} class="hero-photo" eager />
       </div>
+      {season?.name === 'christmas' && <Snow />}
     </section>
 
     <!-- TRUST STRIP -->
@@ -107,6 +127,7 @@ const followTiles = ['set-classic', 'set-love', 'set-baby-girl', 'set-baby-boy']
               badge={p.badge}
               labels={cardLabels}
               photoOpensOrder
+              featured={p.id === featured?.id}
             >
               <button class="product-body" type="button" data-order={p.id}>
                 <span class="product-name">{p.name}</span>

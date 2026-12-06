@@ -1,0 +1,15 @@
+---
+/**
+ * A hairline snowflake: six arms, each with two small branches. Drawn as plain lines so it
+ * takes its colour and weight from CSS (`stroke`), and stays a hairline at any size.
+ */
+const arms = [0, 60, 120, 180, 240, 300];
+---
+
+<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+  {
+    arms.map((turn) => (
+      <path d="M12 12V2.5M12 6.2 9.6 3.8M12 6.2l2.4-2.4" transform={`rotate(${turn} 12 12)`} vector-effect="non-scaling-stroke" />
+    ))
+  }
+</svg>

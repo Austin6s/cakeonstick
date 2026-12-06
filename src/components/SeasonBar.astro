@@ -1,0 +1,25 @@
+---
+/**
+ * The bar across the top of the page while a season is on: one line about the season's
+ * set, and a button that opens its quick-order dialog. It scrolls away with the page (the
+ * header below it is the part that stays).
+ */
+import Snowflake from './Snowflake.astro';
+
+interface Props {
+  /** The id of the set to order. */
+  setId: string;
+  /** What screen readers call this part of the page: the set's name. */
+  label: string;
+  text: string;
+  cta: string;
+}
+const { setId, label, text, cta } = Astro.props;
+---
+
+<aside class="season-bar on-dark" aria-label={label}>
+  <div class="season-bar-inner">
+    <p><Snowflake />{text}</p>
+    <button class="season-bar-cta" type="button" data-order={setId}>{cta} →</button>
+  </div>
+</aside>

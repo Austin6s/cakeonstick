@@ -15,7 +15,8 @@ The website for the Cake on Stick cakesicle business: a static, bilingual (zh-Ha
   languages in step (`npm run check:content` compares them).
 - The look started from `cake-on-stick-handoff/design/`. Do not restyle; where the live
   site differs from the prototype (the light hero, since v1.2.0), the site is right. Design
-  values are tokens in `src/styles/tokens.css`.
+  values are tokens in `src/styles/tokens.css`. A season (`season` in
+  `src/content/settings.ts`) changes the look on purpose, from its own stylesheet only.
 - The repository is public. Never commit secrets or private data.
 
 ## No Chinese technology
