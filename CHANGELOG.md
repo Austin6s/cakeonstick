@@ -4,6 +4,21 @@ What changed on cakeonstick.com, newest first. Versions follow `MAJOR.MINOR.PATC
 
 ## Unreleased
 
+## 1.3.0 - 2026-12-06
+
+### Added
+
+- The Christmas Set (Snowman, Christmas Tree, Reindeer): first in the shop, with its photo
+  and a "Holiday Edition" tag (節慶限定 in Chinese).
+- A packaging note at the top of the party packages: they ship together in one mailer
+  box, without the 3-piece gift boxes, which is why they cost less per piece than a set.
+
+### Changed
+
+- Prices. The Classic and Single Flavor sets are NT$420 (were NT$400). The themed sets are
+  NT$500 (were NT$450). Party packages are NT$2,250, NT$2,950 and NT$4,100 for 15, 21 and
+  30 pieces (were NT$2,200, NT$2,900 and NT$3,999).
+
 ## 1.2.1 - 2026-12-04
 
 Housekeeping: nothing a visitor can see has changed.
