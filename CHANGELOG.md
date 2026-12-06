@@ -4,6 +4,14 @@ What changed on cakeonstick.com, newest first. Versions follow `MAJOR.MINOR.PATC
 
 ## Unreleased
 
+## 1.4.1 - 2026-12-06
+
+### Changed
+
+- The photo at the top of the page is now the studio picture of the three Christmas
+  cakesicles (it was the set in its gift box). It is kept to 600px high beside the text,
+  so the whole picture and the buttons fit on a laptop screen.
+
 ## 1.4.0 - 2026-12-06
 
 ### Added

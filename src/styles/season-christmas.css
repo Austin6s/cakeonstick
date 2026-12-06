@@ -86,6 +86,16 @@ html[data-season='christmas'] .hero-photo {
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-md);
 }
+/* A tall picture: beside the text it is held to 600px high so the buttons and the whole
+   photo are on screen together at 800px high, and sits in the middle of its column. */
+@media (min-width: 768px) {
+  html[data-season='christmas'] .hero-photo {
+    width: auto;
+    max-width: 100%;
+    max-height: 600px;
+    justify-self: center;
+  }
+}
 @media (max-width: 767.98px) {
   html[data-season='christmas'] .hero-photo {
     width: 100%;
