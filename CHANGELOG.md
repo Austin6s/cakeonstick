@@ -4,16 +4,22 @@ What changed on cakeonstick.com, newest first. Versions follow `MAJOR.MINOR.PATC
 
 ## Unreleased
 
-On the dev site only, as a trial.
+## 1.4.0 - 2026-12-06
 
 ### Added
 
 - A Christmas season, switched on and off with one setting. While it is on: a green bar
   across the top announces the Christmas Set with an "Order now" button; the photo at the
-  top of the page is the Christmas Set, with its own order button; light snow falls there
-  (it stays still for visitors who ask for less motion); the Christmas Set has a green ring
-  in the shop; and the tinted sections and the footer turn from blush and charcoal to snow
-  and evergreen. With the setting off the site is exactly as before.
+  top of the page is the Christmas Set in its gift box, and the first button there orders
+  it; light snow falls in that section (it stays still for visitors who ask for less
+  motion); the Christmas Set has a green ring in the shop; and the tinted sections and the
+  footer turn from blush and charcoal to snow and evergreen.
+
+### Changed
+
+- On a phone, the name "Cake on Stick" shows beside the logo at the top of the page.
+  Before, only the logo did.
+- The large logo above "Sweet & Sticky" is gone: the top of the page already shows it.
 
 ## 1.3.0 - 2026-12-06
 
