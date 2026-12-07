@@ -4,6 +4,12 @@ What changed on cakeonstick.com, newest first. Versions follow `MAJOR.MINOR.PATC
 
 ## Unreleased
 
+## 1.4.2 - 2026-12-07
+
+### Changed
+
+- The Birthday Set has a new photo (green: the 30, the balloon bear and the gift).
+
 ## 1.4.1 - 2026-12-06
 
 ### Changed
