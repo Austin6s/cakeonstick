@@ -19,9 +19,9 @@ The website for the Cake on Stick cakesicle business: a static, bilingual (zh-Ha
   `src/content/settings.ts`) changes the look on purpose, from its own stylesheet only.
 - The repository is public. Never commit secrets or private data.
 
-## No Chinese technology
+## No Chinese servers, no Chinese-made AI
 
-The owner's highest-priority rule; his shared rules hold the full text. Nothing of this project may be stored on, processed by or sent through a server in mainland China, Hong Kong or Macau, and no AI model, service, library or tool made, controlled or started by a company based there may be used, wherever it is hosted. Before adding a host, region, CDN, font, dependency, AI provider or data store, find out who makes it and where it runs, and say so.
+The owner's highest-priority rule; his shared rules hold the full text. Nothing of this project may be stored on, processed by or sent through a server in mainland China, Hong Kong or Macau, and no AI model, cloud service or closed-source software from a company based there may be used, wherever it is hosted. Open-source code is fine whoever wrote it, a person or a company, if it passes the shared rules' three tests: it never connects to a server in those places, has no known security vulnerability, and hides no instructions aimed at AI agents. Before adding a host, region, CDN, font, dependency, AI provider or data store, find out who makes it and where it runs, and say so.
 
 This repo's guard is `scripts/check-site.mjs` plus the "loads nothing from another host" test:
 the build fails if the site would load anything from a host other than its own, or if any URL
