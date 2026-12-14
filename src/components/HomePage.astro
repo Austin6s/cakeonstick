@@ -1,7 +1,7 @@
 ---
 /**
  * The whole one-page site for one language. Sections, in order: the season's bar (while
- * a season is on, see src/lib/season.ts), header, hero,
+ * a season is on, see src/seasons/), header, hero,
  * trust badges and schedule, shop, party packages, story, process, follow, FAQ,
  * contact, nutrition, footer, and one quick-order dialog per set and package.
  */
@@ -11,10 +11,11 @@ import { photos } from '../content/photos';
 import type { Lang } from '../content/types';
 import Base from '../layouts/Base.astro';
 import { HERO } from '../lib/images';
-import { heroPhoto, heroSetId, season } from '../lib/season';
 import { links } from '../lib/site';
+import { heroPhoto, season } from '../seasons';
 import Badge from './Badge.astro';
 import Button from './Button.astro';
+import Drift from './Drift.astro';
 import Field from './Field.astro';
 import Footer from './Footer.astro';
 import Header from './Header.astro';
@@ -23,7 +24,6 @@ import Photo from './Photo.astro';
 import ProductCard from './ProductCard.astro';
 import SeasonBar from './SeasonBar.astro';
 import SectionHeading from './SectionHeading.astro';
-import Snow from './Snow.astro';
 
 interface Props {
   lang: Lang;
@@ -50,7 +50,8 @@ const packageRows = [
   { label: t.pkgSize30, value: price(settings.packagePrices.p30) },
 ];
 const nameOf = (id: string) => site.products.find((p) => p.id === id)?.name ?? 'Cake on Stick';
-// The set the season promotes, if a season is on and the set is in the shop.
+// The season's words in this language, and the set it promotes (if it has one in the shop).
+const sw = season?.words[lang];
 const featured = products.find((p) => p.id === season?.featuredSet);
 // The four photos in the follow section: the first photo of four of the sets.
 const followTiles = ['set-classic', 'set-love', 'set-baby-girl', 'set-baby-boy'].flatMap((id) => {
@@ -62,7 +63,7 @@ const followTiles = ['set-classic', 'set-love', 'set-baby-girl', 'set-baby-boy']
 <Base lang={lang}>
   <slot name="head-first" slot="head-first" />
   <a class="skip-link" href="#main">{t.skipToContent}</a>
-  {featured && <SeasonBar setId={featured.id} label={featured.name} text={t.holidayBar} cta={t.holidayBarCta} />}
+  {season && sw && <SeasonBar icon={season.icon} label={sw.label} text={sw.bar} cta={sw.barCta} setId={featured?.id} />}
   <Header lang={lang} t={t} />
 
   <main id="main">
@@ -71,19 +72,20 @@ const followTiles = ['set-classic', 'set-love', 'set-baby-girl', 'set-baby-boy']
       <div class="hero-inner">
         <div class="hero-copy">
           <h1>{t.heroTitle}</h1>
-          <p class="hero-body">{featured ? t.holidayHeroBody : t.heroBody}</p>
+          <p class="hero-body">{sw ? sw.heroBody : t.heroBody}</p>
           <div class="hero-ctas">
             {
               // In season the first button orders the season's set, and the custom order
               // moves to second place (Instagram is still in the header and further down).
-              featured ? (
+              // A season with no set words the custom-order button its own way instead.
+              featured && sw ? (
                 <>
-                  <Button variant="primary" size="lg" data-order={featured.id}>{t.holidayHeroCta}</Button>
+                  <Button variant="primary" size="lg" data-order={featured.id}>{sw.heroCta}</Button>
                   <Button variant="secondary" size="lg" href="#contact">{t.heroCtaPrimary}</Button>
                 </>
               ) : (
                 <>
-                  <Button variant="primary" size="lg" href="#contact">{t.heroCtaPrimary}</Button>
+                  <Button variant="primary" size="lg" href="#contact">{sw ? sw.heroCta : t.heroCtaPrimary}</Button>
                   <Button variant="secondary" size="lg" href={links.igUrl} newTab>{t.heroCtaSecondary}</Button>
                 </>
               )
@@ -92,9 +94,9 @@ const followTiles = ['set-classic', 'set-love', 'set-baby-girl', 'set-baby-boy']
           </div>
           <p class="hero-note">{t.heroNote}</p>
         </div>
-        <Photo src={heroPhoto} alt={nameOf(heroSetId)} widths={HERO.widths} sizes={HERO.sizes} class="hero-photo" eager />
+        <Photo src={heroPhoto} alt={sw ? sw.heroAlt : nameOf('set-classic')} widths={HERO.widths} sizes={HERO.sizes} class="hero-photo" eager />
       </div>
-      {season?.name === 'christmas' && <Snow />}
+      {season?.drift && <Drift icon={season.icon} />}
     </section>
 
     <!-- TRUST STRIP -->

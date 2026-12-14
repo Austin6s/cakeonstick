@@ -1,0 +1,13 @@
+/* Christmas: evergreen as the season's colour; the brand's coral stays the red.
+   What each colour is for: src/seasons/season.css, at the top. */
+html[data-season='christmas'] {
+  --season-color: #1d4a39;
+  --season-color-deep: #143629;
+  --season-soft: #cfe3d8;
+  --season-muted: #a4c7b6;
+  --season-line: #2f5d4b;
+  /* A candy-cane trim between the bar and the header. */
+  --season-trim: repeating-linear-gradient(-45deg, var(--coral-500) 0 8px, var(--white) 8px 16px);
+  /* The tinted sections turn from blush to snow. */
+  --bg-surface-tint: #f1f7f3;
+}

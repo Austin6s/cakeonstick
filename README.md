@@ -21,7 +21,7 @@ The dev copy tells search engines not to index it.
 | Colours, type, spacing | `src/styles/tokens.css` |
 | Layout and styles | `src/components/` and `src/styles/site.css` |
 | Browser-tab icon, home-screen icon, link-preview image, the everyday hero photo | `node scripts/make-images.mjs` (after changing the logo mark or the classic set photo) |
-| The season: the Christmas look, the bar across the top, the hero promoting the Christmas set | `season` in `src/content/settings.ts`: `'christmas'` or `'none'`. The look is `src/styles/season-christmas.css`; the words are the `holiday…` texts in the two content files; the hero photo and the set it promotes are named in `src/lib/season.ts` |
+| The season (a seasonal look, a bar across the top, its own hero): switch one on or off, change its colours, photo or words, or add a new one | `season` (live site) and `devSeason` (dev site) in `src/content/settings.ts`; each season is a folder in `src/seasons/`, and `src/seasons/README.md` says what is in it and how to add one |
 
 There is no admin screen. Content lives in these files and changes go through a commit.
 
@@ -92,8 +92,9 @@ The checks that must pass before anything is published:
   beside the logo on a phone; the quick-order
   dialog (focus, Esc, backdrop); every way to order and to send the form (LINE on a phone,
   LINE on a computer, Instagram, email, a blocked pop-up, the Copy button); carousels; the
-  gift box tile, "photo coming soon" and the photo note; the season's bar, hero and snow
-  (skipped while the season is off); the language rule and memory; the
+  gift box tile, "photo coming soon" and the photo note; the season's bar, hero and
+  drifting icons, for whichever season the build shows (skipped when none is on); the
+  language rule and memory; the
   `#nutrition` link; and that the page renders with JavaScript off. The tests never
   contact LINE, Instagram or a mail server: they check the links and what gets copied.
 
@@ -124,8 +125,10 @@ The address is set in `astro.config.mjs` and the workflow; the repository variab
 - Fonts: Poppins and Inter are served from the site itself. Chinese text uses the Chinese
   font already on the visitor's device (downloading Noto Sans TC cost about 1.2 MB).
 - The quick-order dialog is a native `<dialog>`.
-- A season is one setting (`src/lib/season.ts` says what it switches). Its stylesheet is put
-  in the page only while the season is on, so the everyday site carries none of it.
+- A season is a folder in `src/seasons/`, switched on by one setting: `season` for the live
+  site, `devSeason` for dev and local builds, so the next season can be tried on dev while
+  production stays as it is. Its styles are put in the page only while it is on, so the
+  everyday site carries none of it.
 - Ordering and the contact form send nothing to a server. They write the message and
   hand it to an app, by the same rules in both places (`src/scripts/site.ts`):
 

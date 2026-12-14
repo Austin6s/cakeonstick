@@ -1,0 +1,20 @@
+---
+/**
+ * A hairline plum blossom (梅花): five round petals around a small centre. Drawn as plain
+ * lines so it takes its colour and weight from CSS (`stroke`), and stays a hairline at any size.
+ */
+const petals = [0, 72, 144, 216, 288];
+---
+
+<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+  {
+    petals.map((turn) => (
+      <path
+        d="M12 10.4C9.2 8.4 9 3.4 12 3.4s2.8 5 0 7"
+        transform={`rotate(${turn} 12 12)`}
+        vector-effect="non-scaling-stroke"
+      />
+    ))
+  }
+  <circle cx="12" cy="12" r="1.4" vector-effect="non-scaling-stroke" />
+</svg>

@@ -11,12 +11,15 @@ The website for the Cake on Stick cakesicle business: a static, bilingual (zh-Ha
   is the production deploy: it is the owner's, unless he says otherwise in the task. Never
   edit the `gh-pages` branch by hand.
 - Run `npm run check` before pushing. After pushing, confirm the Actions run is green.
-- Copy lives in `src/content/zh.ts` and `en.ts`. Do not rewrite the owner's copy; keep both
-  languages in step (`npm run check:content` compares them).
+- Copy lives in `src/content/zh.ts` and `en.ts`, and a season's words in its folder
+  (`src/seasons/<name>/season.ts`, both languages side by side). Do not rewrite the owner's
+  copy; keep both languages in step (`npm run check:content` compares the content files;
+  the type check makes every season have both languages).
 - The look started from `cake-on-stick-handoff/design/`. Do not restyle; where the live
   site differs from the prototype (the light hero, since v1.2.0), the site is right. Design
-  values are tokens in `src/styles/tokens.css`. A season (`season` in
-  `src/content/settings.ts`) changes the look on purpose, from its own stylesheet only.
+  values are tokens in `src/styles/tokens.css`. A season (`src/seasons/`, switched by
+  `season` and `devSeason` in `src/content/settings.ts`) changes the look on purpose, from
+  its own stylesheets only. Before a release, check `season` is what the owner wants live.
 - The repository is public. Never commit secrets or private data.
 
 ## No Chinese servers, no Chinese-made AI

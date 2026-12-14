@@ -1,25 +1,34 @@
 ---
 /**
- * The bar across the top of the page while a season is on: one line about the season's
- * set, and a button that opens its quick-order dialog. It scrolls away with the page (the
- * header below it is the part that stays).
+ * The bar across the top of the page while a season is on: one line about the season, and a
+ * button that opens the season's set's quick-order dialog or, when the season has no set,
+ * goes to the custom-order form. It scrolls away with the page (the header below it is the
+ * part that stays). Styles in src/seasons/season.css.
  */
-import Snowflake from './Snowflake.astro';
+import type { AstroComponentFactory } from 'astro/runtime/server/index.js';
 
 interface Props {
-  /** The id of the set to order. */
-  setId: string;
-  /** What screen readers call this part of the page: the set's name. */
+  /** The season's icon. */
+  icon: AstroComponentFactory;
+  /** What screen readers call this part of the page: the season's name. */
   label: string;
   text: string;
   cta: string;
+  /** The id of the set to order; without one, the button goes to the custom-order form. */
+  setId?: string;
 }
-const { setId, label, text, cta } = Astro.props;
+const { icon: Icon, label, text, cta, setId } = Astro.props;
 ---
 
 <aside class="season-bar on-dark" aria-label={label}>
   <div class="season-bar-inner">
-    <p><Snowflake />{text}</p>
-    <button class="season-bar-cta" type="button" data-order={setId}>{cta} →</button>
+    <p><Icon />{text}</p>
+    {
+      setId ? (
+        <button class="season-bar-cta" type="button" data-order={setId}>{cta} →</button>
+      ) : (
+        <a class="season-bar-cta" href="#contact">{cta} →</a>
+      )
+    }
   </div>
 </aside>

@@ -1,0 +1,204 @@
+/* What every season changes, in the colours that season sets in its own style.css:
+     --season-color       the bar, the marked shop card, the drifting icons
+     --season-color-deep  the footer
+     --season-soft        text and the icon on the bar; links in the footer
+     --season-muted       the bar button's underline; small print in the footer
+     --season-line        the line above the footer's small print
+     --season-trim        the strip between the bar and the header (any CSS background)
+     --bg-surface-tint    the tinted sections (blush on the everyday site)
+   Put in the page only while a season is on (src/seasons/index.ts), so with no season
+   no visitor downloads it. */
+html[data-season] ::selection {
+  background: var(--season-color);
+  color: var(--white);
+}
+
+/* ---------- The bar across the top ---------- */
+.season-bar {
+  background: var(--season-color);
+  color: var(--white);
+}
+.season-bar::after {
+  content: '';
+  display: block;
+  height: 4px;
+  background: var(--season-trim);
+}
+.season-bar-inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--container-pad);
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  font-size: 14px;
+  line-height: 1.45;
+}
+/* One row at every width: on a narrow phone the sentence wraps beside the button. */
+.season-bar p {
+  margin: 0;
+  padding: 10px 0;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: var(--weight-medium);
+}
+.season-bar svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: var(--season-soft);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}
+.season-bar-cta {
+  appearance: none;
+  border: 0;
+  background: none;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 4px;
+  white-space: nowrap;
+  font: inherit;
+  font-weight: var(--weight-semibold);
+  color: var(--white);
+  text-decoration: underline;
+  text-decoration-color: var(--season-muted);
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+.season-bar-cta:hover {
+  text-decoration-color: var(--white);
+}
+
+/* ---------- The hero photo ---------- */
+/* A season's hero photo has its own background, so it gets the frame the story photo has
+   (the everyday hero photo is on white and needs none). */
+html[data-season] .hero-photo {
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+/* A tall picture: beside the text it is held to 600px high so the buttons and the whole
+   photo are on screen together at 800px high, and sits in the middle of its column. */
+@media (min-width: 768px) {
+  html[data-season] .hero-photo {
+    width: auto;
+    max-width: 100%;
+    max-height: 600px;
+    justify-self: center;
+  }
+}
+@media (max-width: 767.98px) {
+  html[data-season] .hero-photo {
+    width: 100%;
+    max-width: 480px;
+  }
+  html[data-season] .hero-inner {
+    padding-top: 20px;
+    gap: 24px;
+  }
+}
+
+/* ---------- The icon drifting down the hero ---------- */
+/* Hairline icons, like the logo's own line, drifting down in front of the hero (snow at
+   Christmas). Each one is a full-height column that slides down by its own height, so the
+   fall is a transform (cheap to animate) whatever the hero's height. Placement is in
+   src/components/Drift.astro. */
+html[data-season] .hero {
+  position: relative;
+  overflow: hidden;
+}
+.drift {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.drift-item {
+  position: absolute;
+  top: 0;
+  left: var(--x);
+  width: var(--s);
+  height: 100%;
+  animation: drift-fall var(--d) linear var(--delay) infinite;
+}
+.drift-item svg {
+  display: block;
+  width: var(--s);
+  height: var(--s);
+  fill: none;
+  stroke: var(--season-color);
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: var(--o);
+  animation: drift-sway calc(var(--d) / 4) ease-in-out var(--delay) infinite alternate;
+}
+@keyframes drift-fall {
+  from {
+    transform: translateY(-8%);
+  }
+  to {
+    transform: translateY(104%);
+  }
+}
+@keyframes drift-sway {
+  from {
+    transform: translateX(-10px) rotate(-25deg);
+  }
+  to {
+    transform: translateX(10px) rotate(35deg);
+  }
+}
+/* Reduced motion: the icons stay where they are, scattered down the hero. */
+@media (prefers-reduced-motion: reduce) {
+  .drift-item {
+    animation: none;
+    transform: translateY(var(--y));
+  }
+  .drift-item svg {
+    animation: none;
+  }
+}
+
+/* ---------- The season's set in the shop ---------- */
+/* A ring two pixels wide: the card's own border, and one more pixel outside it. */
+html[data-season] .card.is-featured,
+html[data-season] .card.is-featured:hover {
+  border-color: var(--season-color);
+  box-shadow: 0 0 0 1px var(--season-color);
+}
+html[data-season] .card.is-featured:hover {
+  box-shadow:
+    0 0 0 1px var(--season-color),
+    var(--shadow-md);
+}
+html[data-season] .card.is-featured .card-badge {
+  background: var(--season-color);
+}
+
+/* ---------- Footer ---------- */
+html[data-season] .site-footer {
+  background: var(--season-color-deep);
+}
+html[data-season] .footer-blurb,
+html[data-season] .footer-links a {
+  color: var(--season-soft);
+}
+html[data-season] .footer-links.is-follow a {
+  color: var(--white);
+}
+html[data-season] .footer-head,
+html[data-season] .footer-copy {
+  color: var(--season-muted);
+}
+html[data-season] .footer-copy {
+  border-top-color: var(--season-line);
+}

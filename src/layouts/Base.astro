@@ -14,8 +14,8 @@ import { content, settings } from '../content';
 import { photos } from '../content/photos';
 import type { Lang } from '../content/types';
 import { HERO, responsiveSources } from '../lib/images';
-import { heroPhoto, season } from '../lib/season';
 import { absoluteUrl, assetPath, buildInfo, homePath, isProduction, links, priceInTwd } from '../lib/site';
+import { heroPhoto, season, seasonCss } from '../seasons';
 
 interface Props {
   lang: Lang;
@@ -137,7 +137,7 @@ const structuredData = {
       fetchpriority="high"
     />
     {/* The season's look, only while it is on. After the site's stylesheet in effect: its rules are more specific. */}
-    {season && <style is:inline set:html={season.css} />}
+    {seasonCss && <style is:inline set:html={seasonCss} />}
     <script type="application/ld+json" is:inline set:html={JSON.stringify(structuredData).replace(/</g, '\\u003c')} />
   </head>
   <body>

@@ -1,0 +1,13 @@
+/* Lunar New Year (DRAFT): lucky red as the season's colour, with gold.
+   What each colour is for: src/seasons/season.css, at the top. */
+html[data-season='cny'] {
+  --season-color: #9e1b22;
+  --season-color-deep: #6b1016;
+  --season-soft: #f7e3b0;
+  --season-muted: #e0bb7c;
+  --season-line: #8a2a2f;
+  /* A gold strip between the bar and the header. */
+  --season-trim: linear-gradient(90deg, #b8862f, #f1d48a 50%, #b8862f);
+  /* The tinted sections turn from blush to a warm cream. */
+  --bg-surface-tint: #fcf4e8;
+}

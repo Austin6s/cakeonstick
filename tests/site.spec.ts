@@ -1,5 +1,4 @@
 import { expect, test, type Browser, type BrowserContext, type Page } from '@playwright/test';
-import { settings } from '../src/content/settings';
 
 const pages = [
   { name: 'zh', path: './', htmlLang: 'zh-Hant-TW' },
@@ -478,34 +477,49 @@ for (const p of pages) {
       await expect(dialog).toContainText('NT$500');
     });
 
-    test('Christmas season: the bar and the hero both order the Christmas set', async ({ page }) => {
-      test.skip(settings.season !== 'christmas', 'the Christmas season is off');
+    // The season tests follow whichever season this build shows (src/seasons/): the
+    // `season` setting on production builds, `devSeason` on dev and local ones.
+    test('season: the bar and the hero lead to the season set, or to the custom-order form', async ({ page }) => {
       await page.goto(p.path);
-      await expect(page.locator('html')).toHaveAttribute('data-season', 'christmas');
-      const dialog = page.locator('#order-set-christmas');
-      for (const place of ['.season-bar', '.hero']) {
-        const opener = page.locator(`${place} [data-order="set-christmas"]`);
-        await opener.click();
-        await expect(dialog).toBeVisible();
-        await page.keyboard.press('Escape');
-        await expect(dialog).toBeHidden();
-        await expect(opener).toBeFocused();
+      const name = await page.locator('html').getAttribute('data-season');
+      test.skip(!name, 'no season is on in this build');
+      const bar = page.locator('aside.season-bar');
+      await expect(bar).toBeVisible();
+      await expect(bar).toHaveAttribute('aria-label', /.+/);
+      const barCta = bar.locator('.season-bar-cta');
+      const setId = await barCta.getAttribute('data-order');
+      if (setId) {
+        // A season with a set: the bar and the hero's first button open its order dialog,
+        // and the shop marks its card.
+        const dialog = page.locator(`#order-${setId}`);
+        for (const place of ['.season-bar', '.hero']) {
+          const opener = page.locator(`${place} [data-order="${setId}"]`);
+          await opener.click();
+          await expect(dialog).toBeVisible();
+          await page.keyboard.press('Escape');
+          await expect(dialog).toBeHidden();
+          await expect(opener).toBeFocused();
+        }
+        await expect(page.locator(`#shop .card.is-featured [data-order="${setId}"]`)).toHaveCount(1);
+      } else {
+        // A season with no set: both go to the custom-order form, and no card is marked.
+        await expect(barCta).toHaveAttribute('href', '#contact');
+        await expect(page.locator('.hero .hero-ctas a').first()).toHaveAttribute('href', '#contact');
+        await expect(page.locator('#shop .card.is-featured')).toHaveCount(0);
       }
-      // The hero shows the Christmas set, and the shop marks it.
-      await expect(page.locator('.hero img.hero-photo')).toHaveAttribute('alt', p.name === 'zh' ? '聖誕禮盒' : 'Christmas Set');
-      await expect(page.locator('#shop .card.is-featured [data-order="set-christmas"]')).toHaveCount(1);
+      await expect(page.locator('.hero img.hero-photo')).toHaveAttribute('alt', /.+/);
     });
 
-    test('Christmas season: the snow is decoration, and stays still when reduced motion is asked for', async ({ page }) => {
-      test.skip(settings.season !== 'christmas', 'the Christmas season is off');
+    test('season: the drifting icons are decoration, and stay still when reduced motion is asked for', async ({ page }) => {
       await page.goto(p.path);
-      const snow = page.locator('.hero .snow');
-      await expect(snow).toHaveAttribute('aria-hidden', 'true');
-      await expect(snow).toHaveCSS('pointer-events', 'none');
-      const flake = snow.locator('.snow-flake').first();
-      await expect(flake).toHaveCSS('animation-name', 'snow-fall');
+      const drift = page.locator('.hero .drift');
+      test.skip((await drift.count()) === 0, 'no season with drifting icons is on in this build');
+      await expect(drift).toHaveAttribute('aria-hidden', 'true');
+      await expect(drift).toHaveCSS('pointer-events', 'none');
+      const item = drift.locator('.drift-item').first();
+      await expect(item).toHaveCSS('animation-name', 'drift-fall');
       await page.emulateMedia({ reducedMotion: 'reduce' });
-      await expect(flake).toHaveCSS('animation-name', 'none');
+      await expect(item).toHaveCSS('animation-name', 'none');
     });
 
     test('party packages: the packaging note sits above the cards', async ({ page }) => {

@@ -1,17 +1,23 @@
 ---
 /**
- * Snow in the hero, for the Christmas season: a few hairline snowflakes drifting down.
+ * A season's icon drifting down the hero, a few at a time (snow at Christmas).
  * Decoration only: hidden from screen readers, never in the way of a click, and still for
- * visitors who ask for reduced motion (styles in src/styles/season-christmas.css).
+ * visitors who ask for reduced motion (styles in src/seasons/season.css).
  *
- * Each flake: x = where across the hero (%), s = size (px), o = opacity, d = seconds to fall,
+ * Each item: x = where across the hero (%), s = size (px), o = opacity, d = seconds to fall,
  * y = where it rests when motion is off (% of the hero's height). The values are fixed, not
- * random, so every build of the page is the same. A flake starts part-way through its fall
- * (a negative delay), so the snow is already falling when the page appears.
+ * random, so every build of the page is the same. An item starts part-way through its fall
+ * (a negative delay), so it is already falling when the page appears.
  */
-import Snowflake from './Snowflake.astro';
+import type { AstroComponentFactory } from 'astro/runtime/server/index.js';
 
-const flakes = [
+interface Props {
+  /** The season's icon. */
+  icon: AstroComponentFactory;
+}
+const { icon: Icon } = Astro.props;
+
+const items = [
   { x: 3, s: 22, o: 0.3, d: 26, y: 12 },
   { x: 11, s: 14, o: 0.22, d: 19, y: 58 },
   { x: 19, s: 28, o: 0.2, d: 31, y: 82 },
@@ -27,14 +33,14 @@ const flakes = [
 ];
 ---
 
-<div class="snow" aria-hidden="true">
+<div class="drift" aria-hidden="true">
   {
-    flakes.map((f) => (
+    items.map((f) => (
       <span
-        class="snow-flake"
+        class="drift-item"
         style={`--x:${f.x}%;--s:${f.s}px;--o:${f.o};--d:${f.d}s;--delay:-${((f.d * f.y) / 100).toFixed(1)}s;--y:${f.y}%`}
       >
-        <Snowflake />
+        <Icon />
       </span>
     ))
   }
