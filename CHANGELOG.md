@@ -4,6 +4,14 @@ What changed on cakeonstick.com, newest first. Versions follow `MAJOR.MINOR.PATC
 
 ## Unreleased
 
+## 1.4.3 - 2026-12-14
+
+### Changed
+
+- The Christmas look is off: the page is back to the everyday look (no green bar, no snow,
+  the classic set at the top). The Christmas Set is still in the shop, and the Christmas
+  look is kept, ready to switch back on.
+
 ## 1.4.2 - 2026-12-07
 
 ### Changed
