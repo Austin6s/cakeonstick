@@ -13,7 +13,7 @@ const dist = 'dist';
 const deployEnv = process.env.DEPLOY_ENV ?? 'local';
 
 // Hosts the visitor may be sent to by a link they click. Nothing loads from them.
-const LINK_HOSTS = new Set(['instagram.com', 'ig.me', 'line.me']);
+const LINK_HOSTS = new Set(['instagram.com', 'ig.me', 'line.me', 'rohlfinglabs.com']);
 // Names that appear in URLs but are never contacted (XML namespaces, structured data).
 const NAME_ONLY_HOSTS = new Set(['schema.org', 'www.w3.org', 'www.sitemaps.org']);
 

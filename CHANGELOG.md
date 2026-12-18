@@ -4,6 +4,12 @@ What changed on cakeonstick.com, newest first. Versions follow `MAJOR.MINOR.PATC
 
 ## Unreleased
 
+## 1.4.4 - 2026-12-18
+
+### Added
+
+- A discreet Rohlfing Labs credit in the English and Chinese footers.
+
 ## 1.4.3 - 2026-12-14
 
 ### Changed

@@ -163,6 +163,7 @@ export interface Strings {
   footerContact: string;
   footerFollowHead: string;
   footerCopyright: string;
+  footerCredit: string;
   orderHint: string;
   orderMsgLabel: string;
   orderLineCta: string;
