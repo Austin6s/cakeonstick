@@ -109,6 +109,7 @@ export const zh: SiteContent = {
     footerContact: '聯絡我們',
     footerFollowHead: '追蹤',
     footerCopyright: '© 2026 Cake on Stick 版權所有',
+    footerCredit: '網站由 Rohlfing Labs 製作',
     orderHint: '訊息已經幫你寫好——選一個方式，按送出即可。',
     orderMsgLabel: '你的訊息',
     orderLineCta: '用 LINE 訂購',

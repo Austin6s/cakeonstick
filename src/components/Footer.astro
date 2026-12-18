@@ -43,6 +43,9 @@ const { t } = Astro.props;
         </div>
       </div>
     </div>
-    <div class="footer-copy">{t.footerCopyright}</div>
+    <div class="footer-copy">
+      <span>{t.footerCopyright}</span>
+      <a class="footer-credit" href="https://rohlfinglabs.com/">{t.footerCredit}</a>
+    </div>
   </div>
 </footer>

@@ -31,7 +31,9 @@ personal data (a real form, accounts, orders).
 **Links the visitor may click:** Instagram (`instagram.com`, `ig.me`; Meta, US) and LINE
 (`line.me`; LY Corporation, Japan). These are the business's own existing channels. The
 site loads nothing from them; the visitor goes there by choice. Their servers were not
-audited here.
+audited here. The footer also links to `rohlfinglabs.com`, the developer's public static
+site on GitHub Pages (GitHub, US), with Cloudflare for DNS only. The link loads nothing
+until clicked and sends no form or account data.
 
 **The guard:** `scripts/check-site.mjs` runs on every build and before every deploy. It
 fails if the built site would load any script, style, font or image from another host, if a

@@ -120,6 +120,7 @@ export const en: SiteContent = {
     footerContact: 'Contact',
     footerFollowHead: 'Follow',
     footerCopyright: '© 2026 Cake on Stick. All rights reserved.',
+    footerCredit: 'Built by Rohlfing Labs',
     orderHint: 'Your message is ready — pick a channel and hit send.',
     orderMsgLabel: 'Your message',
     orderLineCta: 'Order on LINE',

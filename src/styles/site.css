@@ -1350,10 +1350,24 @@ picture > source {
   font-weight: 600;
 }
 .footer-copy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 24px;
   border-top: 1px solid var(--charcoal-500);
-  padding-top: 20px;
+  padding-top: 12px;
   font-size: 12px;
   color: var(--charcoal-300);
+}
+.footer-credit,
+.footer-credit:hover {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--white);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
 /* ---------- Quick-order dialog ---------- */
