@@ -6,13 +6,18 @@ What changed on cakeonstick.com, newest first. Versions follow `MAJOR.MINOR.PATC
 
 ### Added
 
-- A discreet Rohlfing Labs credit in the English and Chinese footers.
 - Seasons are kept as folders in `src/seasons/`, one per season, each with its colours,
   hero photo, icon and words in both languages, ready to switch on again or copy for a new
   one. The live site and the dev site each have their own season setting, so the next
   season can be tried on dev while the live site stays as it is.
 - A draft Lunar New Year season, on the dev site only: lucky red and gold, plum blossoms
   drifting down the hero, and a drawing of New Year cakesicles in place of a photo.
+
+## 1.4.4 - 2026-12-18
+
+### Added
+
+- A discreet Rohlfing Labs credit in the English and Chinese footers.
 
 ## 1.4.3 - 2026-12-14
 
